@@ -28,12 +28,7 @@ BODY = f'''
       {PX("heart", "--s:30px;right:10%;top:34%;--d:.4s", color="#C9A7EE")}
       {PX("spark", "--s:26px;left:10%;bottom:34%;--d:1.3s", anim="float")}
     </div>
-  </div>
-</section>
-
-<section aria-label="Что нового">
-  <div class="wrap">
-    <div class="plates">
+    <nav class="plates" aria-label="Что нового">
       <a class="plate reveal" href="music.html">
         <span class="ic">{dd(NOTE("#F28CC0"))}</span>
         <span><small>Из домашней студии</small><b>Заметки к трём трекам</b></span>
@@ -44,7 +39,7 @@ BODY = f'''
         <span><small>Ближайший концерт</small><b>29 мая 2027 · Москва</b></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
-    </div>
+    </nav>
   </div>
 </section>
 

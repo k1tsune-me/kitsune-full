@@ -123,7 +123,7 @@
     busy = true;
     var old = spreads[cur], next = spreads[i], forward = i > cur;
     if (narrow()) {
-      var top = book.getBoundingClientRect().top + scrollY - 135;
+      var top = book.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 14;
       window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
       var sheet = impression(forward ? old : next);
       sheet.classList.add('mobile-sheet');

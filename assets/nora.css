@@ -296,3 +296,33 @@ body:has(.nora-page) {
 .bk-tabs button {border:1px solid #9a8591;box-shadow:none;background-image:var(--grain);border-radius:1px 5px 5px 1px;}
 .bk-tabs button[aria-current="true"] {box-shadow:none;text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:900px){.bk-tabs button{border-radius:5px 5px 0 0;}}
+
+@media (max-width:900px) {
+  .nora-page {padding-top:14px}
+  .book-wrap .book {margin:0 auto;width:min(100%,510px);height:min(680px,calc(100svh - var(--header-space,106px) - 48px));min-height:0;scroll-margin-top:8px;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .book .bk-tabs {position:relative;inset:auto;grid-row:1;align-self:start;margin:0;padding:0 4px 5px;gap:5px}
+  .bk-tabs button {padding:4px 12px;min-height:36px}
+  .book .bk-tabs button[aria-current] {transform:none}
+  .book>.spread:not([hidden]) {grid-row:2;min-height:0;display:block;overflow:auto;overscroll-behavior-y:auto;border-radius:6px;background:#faf9f2}
+  .book .spread.mobile-sheet {height:calc(100% - 41px)}
+  .book .spread .page {padding:6px 12px;min-height:0;height:auto;border:0;border-radius:0;overflow:visible}
+  .book .spread .pgno {display:none}
+  .book .ph,.book .ank-title {font-size:26px;margin:0 0 4px}
+  .book .me-top {flex-wrap:nowrap;margin:5px 0}
+  .book .polaroid {width:62px;padding:3px 3px 7px}
+  .book .polaroid img {height:64px}
+  .book .qrow {padding:2px 0}
+  .book .ans {font-size:20px}
+  .book .spread .qa {margin:0;gap:1px}
+  .book .spread[data-i="1"] .page {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;align-content:start}
+  .book .spread[data-i="1"] :is(h2,.ank-lead,fieldset,.ank-end,.ank-err,.turn) {grid-column:1/-1}
+  .book .spread[data-i="1"] .q {padding:0}
+  .book .spread[data-i="1"] .q input[maxlength] {min-height:32px;font-size:17px}
+  .book .spread[data-i="1"] .pick {gap:0}
+  .book .spread[data-i="1"] .opt span {padding:2px 5px}
+  .book .spread[data-i="1"] .ank-lead {font-size:12px;line-height:1.2}
+  .book .spread[data-i="1"] .turn {display:none}
+  .book .ank-end {margin:0}
+  .book .ank-err:empty {display:none}
+}
+

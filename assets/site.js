@@ -239,3 +239,25 @@
     });
   }
 })();
+
+(function () {
+  const header = document.querySelector('.top');
+  const footer = document.querySelector('.foot .wrap');
+  const pause = document.getElementById('still');
+  if (!header || !footer || !pause) return;
+  const marker = document.createComment('motion control');
+  pause.before(marker);
+  const mobile = matchMedia('(max-width:760px)');
+  function placeControl() {
+    if (mobile.matches) footer.append(pause);
+    else marker.after(pause);
+  }
+  function measureHeader() {
+    document.documentElement.style.setProperty('--header-space', Math.ceil(header.getBoundingClientRect().height + 8) + 'px');
+  }
+  placeControl();
+  measureHeader();
+  mobile.addEventListener('change', placeControl);
+  new ResizeObserver(measureHeader).observe(header);
+})();
+

@@ -66,11 +66,11 @@
       <div class="field">
         <label for="email">Почта для билета</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-        <p class="hint">По этой почте можно найти билет в этом браузере. Для проверки подойдёт вымышленный адрес.</p>
+        <p class="hint">Для теста подойдёт вымышленная почта.</p>
         <p class="err" id="emailErr"></p>
       </div>
       <div class="state err" id="payErr" hidden role="alert"><span id="payMessage"></span> <a class="link" href="concert.html">К странице концерта</a></div>
-      <p class="proto">Это прототип: настоящая оплата не подключена, деньги не списываются. В рабочей версии здесь будет виджет билетного оператора.</p>
+      <p class="proto">Учебный прототип. Деньги не списываются.</p>
     </form>
 
     <aside class="summary" aria-label="Итого">
@@ -81,7 +81,7 @@
         <dt class="total">Итого</dt><dd class="total" id="sTotal">1000 ₽</dd>
       </dl>
       <button type="submit" form="buyForm" class="btn pink" id="payBtn" style="width:100%">Оплатить 1000 ₽</button>
-      <p class="small muted" style="margin:12px 0 0">После оплаты сразу откроется билет с адресом. <a class="link" href="concert.html#refund">Правила возврата</a></p>
+      <p class="small muted" style="margin:12px 0 0"><a class="link" href="concert.html#refund">Правила возврата</a></p>
     </aside>
   </div>
 </section>

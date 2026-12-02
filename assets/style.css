@@ -839,7 +839,7 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
 @media(max-width:1020px) {.pod-earbuds {width:121px;left:-77px;bottom:-64px}.pod-mat {padding-left:84px}}
 @media(max-width:390px) {.pod-earbuds {width:100px;left:-60px;bottom:-53px}.pod-mat {padding-left:64px}}
 .hero {border-bottom:0}
-.hero-bg {mask-image:linear-gradient(to bottom,#000 0 calc(100% - 80px),transparent 100%)}
+.hero-bg {mask-image:linear-gradient(to bottom,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%)}
 .hero + section {padding-top:22px}
 @media(min-width:881px) {
   .hero {min-height:calc(100svh - 76px);display:grid;align-items:center;padding-block:40px 72px}

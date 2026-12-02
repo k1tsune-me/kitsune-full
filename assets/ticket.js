@@ -17,7 +17,8 @@
     $('tQty').textContent = t.qty + (t.qty === 1 ? ' билет' : ' билета');
     $('tSum').textContent = K1.rub(t.total);
     $('tCode').textContent = t.code;
-    if(!t.key) $('personal').parentNode.textContent='Этот билет из ранней версии прототипа сохранён в этом браузере.';
+    if (t.localDemo) $('personal').parentNode.textContent = 'Учебный билет готов. Он и его оформление сохраняются в этом браузере.';
+    else if (!t.key) $('personal').parentNode.textContent = 'Этот билет из ранней версии прототипа сохранён в этом браузере.';
     if(t.key)
     $('personal').onclick=async function(){var url=new URL(K1.ticketLink('ticket.html',t),location.href).href;
       try{await navigator.clipboard.writeText(url);K1.toast('Личная ссылка скопирована');}catch{prompt('Скопируй личную ссылку',url);}

@@ -22,7 +22,7 @@
     api: function (path, opts) {
       // общий вызов функций Vercel; если сервер ещё не подключён — отклоняется, и страница работает локально
       return fetch(path, opts).then(function (r) {
-        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(j.error || ('HTTP ' + r.status)); e.status = r.status; throw e; });
+        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(j.error || ('HTTP ' + r.status)); e.status = r.status; e.code = j.code; throw e; });
         return r.json();
       });
     }

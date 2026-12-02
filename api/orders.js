@@ -41,5 +41,5 @@ module.exports = async function orders(req, res) {
     } else if (!['create','open'].includes(data.action)) return send(res,400,{error:'Неизвестное действие'});
     const design = await redis('GET',key+':design');
     return send(res,200,{...JSON.parse(record),...JSON.parse(design || '{}')});
-  } catch (e) { return send(res,e.status || 503,{error:'Хранилище недоступно. Попробуй ещё раз.'}); }
+  } catch (e) { return send(res,e.status || 503,{error:'Хранилище недоступно. Попробуй ещё раз.', code:e.message === 'storage_not_configured' ? 'storage_not_configured' : undefined}); }
 };

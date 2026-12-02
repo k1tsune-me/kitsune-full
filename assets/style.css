@@ -997,3 +997,45 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
   .own .grid>div>p.reveal {margin-bottom:5px!important}
   main .finale {padding-bottom:54px}
 }
+
+.demo-payment {
+  max-width: 580px;
+  margin-inline: auto;
+  background: var(--grain), var(--cream);
+}
+#demoPayment, #orderDetails { scroll-margin-top: 16px; }
+.demo-payment h2 { margin: 0 0 8px; }
+.demo-payment dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding-block: 12px;
+  border-block: 1px dashed #847783;
+}
+.demo-payment dd { margin: 0; font-weight: 700; text-align: right; }
+.demo-payment .btns { margin-top: 16px; }
+
+@media (max-width:760px) and (orientation:portrait) {
+  main:has(> .hero) > section {
+    min-height: calc(100dvh - var(--header-space, 104px) + 8px);
+    display: grid;
+    align-items: center;
+  }
+  main:has(> .hero) > section > .wrap { width: 100%; }
+  main > .hero .sketch { height: clamp(134px, 30svh, 245px); }
+  #track .lane { grid-template-columns: minmax(82px, 27%) minmax(0,1fr); }
+}
+@media (max-width:760px) {
+  .pod-mat { padding-left: 72px; }
+  .pocket-pod { width: min(174px,100%); }
+  .pod-art { height: 75px; }
+  .pod-art img { height: 71px; }
+  .pod-wheel { width: 120px; }
+  .pod-earbuds { width: 106px; left: -68px; bottom: -55px; }
+  .pod-list { display: grid; grid-template-columns: 1fr 1fr 1.5fr; }
+  .pod-list li { min-width: 0; }
+  .pod-entry { height: 100%; line-height: 1.2; text-align: center; }
+  .pod-entry small { flex: none; }
+  .pod-entry span { white-space: normal; }
+  .demo-payment { padding: 18px; }
+}

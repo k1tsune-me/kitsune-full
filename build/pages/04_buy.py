@@ -7,14 +7,14 @@ BODY = f'''
 <div class="wrap page-head" style="padding-bottom:16px">
   <div class="crumb"><a href="index.html">Главная</a> / <a href="concert.html">Концерт</a> / <span>Покупка</span></div>
   <div class="invite" id="invite" role="status"><span id="inviteText"></span></div>
-  <ol class="steps" aria-label="Шаги покупки"><li aria-current="step">1. Билеты и данные</li><li>2. Оплата</li><li>3. Твой билет</li></ol>
+  <ol class="steps" aria-label="Шаги покупки"><li aria-current="step">1. Билеты и данные</li><li>2. Демо-оплата</li><li>3. Твой билет</li></ol>
   <h1>Билеты на первый концерт k1tsune</h1>
   <p class="muted" style="margin:0">29 мая 2027 · сбор в 18:30, начало в 19:00 · Москва · 16+</p>
   <p class="small" style="margin:8px 0 0">Билет — 1 000 ₽ без сборов. После покупки увидишь адрес и сможешь нарисовать свой билет. <a class="link" href="concert.html">Подробнее о концерте</a></p>
 </div>
 
 <section style="padding-top:12px">
-  <div class="wrap two">
+  <div class="wrap two" id="orderDetails">
     <form class="form paper" id="buyForm" novalidate>
       <div class="timer" id="timer" aria-live="off">время оформления <b id="timerVal">10:00</b></div>
       <div class="state err" id="expired" hidden><b>Время оформления вышло.</b> Твои данные сохранились — просто начни заново. <button type="button" class="mini" id="restart" style="margin-top:8px">Начать заново</button></div>
@@ -41,7 +41,6 @@ BODY = f'''
         <p class="hint">Для теста подойдёт вымышленная почта.</p>
         <p class="err" id="emailErr"></p>
       </div>
-      <div class="state err" id="payErr" hidden role="alert"><span id="payMessage"></span> <a class="link" href="concert.html">К странице концерта</a></div>
       <p class="proto">Учебный прототип. Деньги не списываются.</p>
     </form>
 
@@ -52,9 +51,24 @@ BODY = f'''
         <dt>Сборы</dt><dd>0 ₽</dd>
         <dt class="total">Итого</dt><dd class="total" id="sTotal">1000 ₽</dd>
       </dl>
-      <button type="submit" form="buyForm" class="btn pink" id="payBtn" style="width:100%">Оплатить 1000 ₽</button>
+      <button type="submit" form="buyForm" class="btn pink" id="payBtn" style="width:100%">К демо-оплате</button>
       <p class="small muted" style="margin:12px 0 0"><a class="link" href="concert.html#refund">Правила возврата</a></p>
     </aside>
+  </div>
+  <div class="wrap" id="demoPayment" hidden>
+    <div class="paper demo-payment">
+      <h2 id="paymentHeading" tabindex="-1">Демо-оплата</h2>
+      <p>Деньги не спишутся. После подтверждения откроется учебный билет.</p>
+      <dl>
+        <dt>Заказ</dt><dd id="demoQty"></dd>
+        <dt>Сумма в прототипе</dt><dd id="demoTotal"></dd>
+      </dl>
+      <div class="state err" id="payErr" hidden role="alert"><span id="payMessage"></span></div>
+      <div class="btns">
+        <button type="button" class="btn pink" id="confirmDemo">Подтвердить демо-оплату</button>
+        <button type="button" class="btn ghost" id="editOrder">Изменить заказ</button>
+      </div>
+    </div>
   </div>
 </section>
 '''

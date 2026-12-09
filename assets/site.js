@@ -202,8 +202,11 @@
       document.getElementById('concertBuy').hidden=!left;
       document.getElementById('soldout').hidden=!!left;
     }
-    K1.api('/api/orders').then(function(data){paint(data.left);}).catch(function(){
-      document.getElementById('seatsText').textContent='Не удалось узнать остаток мест. Обнови страницу, чтобы повторить.';
+    K1.api('/api/orders').then(function(data){paint(data.left);}).catch(function(error){
+      if (soldOut) { paint(0); return; }
+      document.getElementById('seatsText').textContent = error.code === 'storage_not_configured'
+        ? 'Учебный билет доступен. Он сохранится в этом браузере.'
+        : 'Не удалось узнать остаток мест. Обнови страницу, чтобы повторить.';
     });
     document.getElementById('waitForm').addEventListener('submit',async function(e){
       e.preventDefault();

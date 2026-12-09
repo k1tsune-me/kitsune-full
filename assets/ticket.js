@@ -32,8 +32,8 @@
       var url = location.origin + location.pathname.replace(/ticket\.html$/, '') + 'concert.html?from=' + encodeURIComponent(t.name);
       var text = 'Пойдём со мной на первый концерт k1tsune 29 мая?';
       if (navigator.share) { navigator.share({ title: 'Первый концерт k1tsune', text: text, url: url }).catch(function (err) { if(err.name!=='AbortError') prompt('Скопируй приглашение',url); }); }
-      else if (navigator.clipboard) { navigator.clipboard.writeText(text + ' ' + url).then(function () { K1.toast('Ссылка скопирована — отправь её подруге'); }).catch(function(){prompt('Скопируй приглашение',url);}); }
-      else { prompt('Скопируй ссылку для подруги', url); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(text + ' ' + url).then(function () { K1.toast('Ссылка скопирована — поделись с друзьями'); }).catch(function(){prompt('Скопируй приглашение',url);}); }
+      else { prompt('Скопируй ссылку для друзей', url); }
     });
 
     $('ics').addEventListener('click', function () {

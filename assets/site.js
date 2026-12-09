@@ -97,17 +97,6 @@
     });
   }
 
-  // появление при прокрутке, 300 мс
-  var rev = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    rev.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    rev.forEach(function (el) { io.observe(el); });
-  }
-
   // «Кто сделал этот трек»
   var daw = document.getElementById('daw');
   document.querySelectorAll('.switch button').forEach(function (b) {
@@ -121,6 +110,7 @@
       document.querySelectorAll('.switch button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       if (daw) {
         daw.classList.toggle('mine', mine);
+        document.getElementById('mix-name').textContent = mine ? 'Трек 01 · домашняя сессия k1tsune' : 'Трек 01 · командная запись';
         daw.querySelectorAll('.clip').forEach(function (c) { c.textContent = mine ? c.dataset.mine : c.dataset.often; });
       }
     });
@@ -147,7 +137,6 @@
       note.hidden = !reading;
       note.textContent = entry.dataset.note;
       flip.setAttribute('aria-label', reading ? 'Показать рисунок' : 'Показать заметку');
-      flip.querySelector('small').textContent = reading ? 'Рисунок' : 'Заметка';
     }
     entries.forEach(function (entry, i) {
       entry.addEventListener('click', function () { showTrack(i, false); });
@@ -165,20 +154,6 @@
     a.setAttribute('aria-disabled', 'true');
     a.addEventListener('click', function (e) { e.preventDefault(); K1.toast('Ссылка появится с первым релизом ♡'); });
   });
-
-  // плавная смена страниц: в Chrome работает @view-transition из CSS, в остальных — мягкое затухание
-  var vtCss = window.CSS && CSS.supports && CSS.supports('selector(::view-transition)') && ('CSSViewTransitionRule' in window);
-  if (!vtCss && !K1.reduce) {
-    document.documentElement.classList.add('pg-fx');
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      var href = a.getAttribute('href'); if (!href || href[0] === '#' || a.target || a.hasAttribute('download') || a.dataset.link) return;
-      var u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
-      e.preventDefault(); document.documentElement.classList.add('pg-out');
-      setTimeout(function () { location.href = a.href; }, 200);
-    });
-    window.addEventListener('pageshow', function () { document.documentElement.classList.remove('pg-out'); });
-  }
 
   // лёгкий параллакс: двигаются только наклейки и картинки, текст стоит на месте
   var parEls = [].slice.call(document.querySelectorAll('.px, .kf, [data-par]'));
@@ -224,6 +199,7 @@
       seats.innerHTML=Array.from({length:C.total},function(_,i){return '<i'+(i<C.total-left?' class="taken"':'')+'></i>';}).join('');
       document.getElementById('seatsText').textContent=left?'Осталось мест: '+left:'Мест не осталось';
       document.getElementById('buyBtns').hidden=!left;
+      document.getElementById('concertBuy').hidden=!left;
       document.getElementById('soldout').hidden=!!left;
     }
     K1.api('/api/orders').then(function(data){paint(data.left);}).catch(function(){

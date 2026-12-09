@@ -326,3 +326,17 @@ body:has(.nora-page) {
   .book .ank-err:empty {display:none}
 }
 
+
+@media(max-width:900px){
+ .book-wrap {display:flex;flex-direction:column}
+ .bk-below {order:-1;gap:6px;margin:0 auto 12px}
+ .book-wrap:has(.is-closed) .bk-below {display:none}
+ .book .spread[data-i="1"] .page {grid-template-columns:1fr;gap:12px;padding:12px 16px}
+ .book .spread[data-i="1"] .q {display:grid;gap:4px}
+ .book .spread[data-i="1"] .q input[maxlength] {min-height:44px}
+}
+
+@media(max-width:900px){
+ .book-wrap .book:not(.is-closed) {height:auto;grid-template-rows:auto auto}
+ .book:not(.is-closed) > .spread:not([hidden], .mobile-sheet) {overflow:visible;height:auto}
+}

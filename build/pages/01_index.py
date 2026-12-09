@@ -1,6 +1,6 @@
 FILE = "index.html"
 TITLE = "k1tsune — электронный инди-поп, сделанный одним человеком"
-DESC = "k1tsune — электронный инди-поп про обычную жизнь. Каждый трек от бита до релиза артистка делает сама. Первый концерт — 29 мая 2027."
+DESC = "k1tsune — электронный инди-поп про обычную жизнь. Каждый трек от бита до релиза артистка делает сама."
 
 BODY = f'''
 <section class="hero" aria-label="Знакомство">
@@ -13,7 +13,6 @@ BODY = f'''
         <a class="btn" href="music.html">Открыть музыку</a>
         <a class="btn pink" href="concert.html">Первый концерт {ARROW}</a>
       </div>
-      <div class="next">{dd(CAL, "", None).replace('class="dd "','class="dd" style="width:26px;height:26px"')} 29 мая 2027 · место пока в секрете</div>
     </div>
     <div class="sketch" aria-hidden="true" data-par="-0.04">
       <span class="tape-s a"></span><span class="tape-s b"></span>
@@ -36,7 +35,7 @@ BODY = f'''
       </a>
       <a class="plate reveal" style="--rd:.08s" href="concert.html">
         <span class="ic">{dd(STAR("#FDFEF9"))}</span>
-        <span><small>Ближайший концерт</small><b>29 мая 2027 · Москва</b></span>
+        <span><small>Ближайший концерт</small><b>Живой звук в Москве</b></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
     </nav>
@@ -67,10 +66,10 @@ BODY = f'''
     <div class="studio-intro"><div>
     <p class="eyebrow pink reveal">Процесс</p>
     <h2 id="h-track" class="reveal">Кто сделал этот трек</h2>
-    <p class="lead reveal">Над одним треком часто работает целая команда. Переключи и посмотри, как это устроено у меня.</p>
+    <p class="lead reveal">Над одним треком часто работает целая команда. У меня вместо команды — одна домашняя студия.</p>
     <div class="switch reveal" role="group" aria-label="Сравнение">
-      <button type="button" data-mode="often" aria-pressed="true">Как часто бывает</button>
-      <button type="button" data-mode="mine" aria-pressed="false">У k1tsune</button>
+      <button type="button" data-mode="often" aria-pressed="true">В команде</button>
+      <button type="button" data-mode="mine" aria-pressed="false">У k1tsune <span aria-hidden="true">→</span></button>
     </div>
     </div><div class="beat-pals" aria-hidden="true">
       <img class="beat-bear" src="assets/img/beat-bear.svg" alt="">
@@ -79,7 +78,7 @@ BODY = f'''
       {PX("spark","--s:22px;left:8%;top:27%;--d:1.2s",anim="float")}
     </div></div>
     <div class="daw reveal" id="daw">
-      <div class="daw-top"><i style="background:#FFD2F1"></i><i style="background:#F1D9FB"></i><i style="background:#D0F3EC"></i> проект: трек_01</div>
+      <div class="daw-top"><i style="background:#FFD2F1"></i><i style="background:#F1D9FB"></i><i style="background:#D0F3EC"></i> <span id="mix-name" aria-live="polite">Трек 01 · командная запись</span></div>
       <div class="lane"><div class="name">Бит</div><div class="clip" style="--dl:0s" data-often="купленный бит" data-mine="собираю сама в Ableton">купленный бит</div></div>
       <div class="lane"><div class="name">Текст</div><div class="clip" style="--dl:.08s" data-often="автор-песенник" data-mine="пишу про себя, а иногда придумываю истории">автор-песенник</div></div>
       <div class="lane"><div class="name">Вокал</div><div class="clip" style="--dl:.16s" data-often="правка голоса с помощью ИИ" data-mine="записываю дома, в свой микрофон">правка голоса с помощью ИИ</div></div>
@@ -90,6 +89,7 @@ BODY = f'''
   </div>
 </section>
 
+<div class="sketch-band sketch-band-motifs"><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2886.4865% 1969.2308%;--sheet-position:3.8797% 4.9383%;--sheet-ratio:37/39;--sheet-mask:url(img/sketch-masks/charcoal-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2373.3333% 1600.0000%;--sheet-position:22.6784% 6.3889%;--sheet-ratio:45/48;--sheet-mask:url(img/sketch-masks/pink-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2373.3333% 1669.5652%;--sheet-position:29.4233% 4.7091%;--sheet-ratio:45/46;--sheet-mask:url(img/sketch-masks/silver-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:3051.4286% 2021.0526%;--sheet-position:25.6534% 16.3014%;--sheet-ratio:35/38;--sheet-mask:url(img/sketch-masks/lilac-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:3560.0000% 2258.8235%;--sheet-position:4.4316% 27.2480%;--sheet-ratio:30/34;--sheet-mask:url(img/sketch-masks/tiny-pink-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2542.8571% 1219.0476%;--sheet-position:29.9220% 30.2128%;--sheet-ratio:42/63;--sheet-mask:url(img/sketch-masks/outlined-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2373.3333% 1669.5652%;--sheet-position:2.9326% 36.8421%;--sheet-ratio:45/46;--sheet-mask:url(img/sketch-masks/left-silver-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2272.3404% 1505.8824%;--sheet-position:3.8198% 49.9303%;--sheet-ratio:47/51;--sheet-mask:url(img/sketch-masks/lower-charcoal-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2542.8571% 1745.4545%;--sheet-position:29.1423% 63.1215%;--sheet-ratio:42/44;--sheet-mask:url(img/sketch-masks/lower-silver-star.svg)"></span></div>
 <section class="lilac-check own on-color" aria-labelledby="h-own">
   <div class="wrap grid">
     <div class="reveal">
@@ -109,8 +109,8 @@ BODY = f'''
 </section>
 
 <section class="finale on-color" aria-labelledby="h-final">
-  <img class="art m-duo" src="assets/img/duo.webp" width="230" height="390" alt="">
-  <img class="art m-fox" src="assets/img/fox-wave.webp" width="269" height="341" alt="">
+  <img loading="lazy" decoding="async" class="art m-duo" src="assets/img/duo.webp" width="230" height="390" alt="">
+  <img loading="lazy" decoding="async" class="art m-fox" src="assets/img/fox-wave.webp" width="269" height="341" alt="">
   <div class="wrap">
     <span class="bubble reveal">{PX("heart", "--s:30px;right:-16px;top:-11px", anim="inked")}Зачем делать всё самой?</span>
     <h2 id="h-final" class="answer reveal">Чтобы через музыку прочувствовать настоящие переживания конкретного человека</h2>

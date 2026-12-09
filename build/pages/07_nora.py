@@ -2,7 +2,7 @@ FILE = "nora.html"
 TITLE = "Лисий дневник — k1tsune"
 DESC = "Лисий дневник k1tsune в духе нулевых: страничка «Обо мне», анкета для друзей и стена билетов."
 SCRIPTS = ("assets/site.js", "assets/nora.js")
-EXTRA_CSS = '\n<link rel="stylesheet" href="assets/nora.css">'
+EXTRA_CSS = '\n<link rel="stylesheet" href="assets/nora.css?v=2">'
 
 # обведённый от руки вариант (для вопросов с выбором)
 CIRCLE = '<svg class="circ" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 26 C 6 10, 60 2, 104 12 C 120 18, 114 40, 70 45 C 30 49, 4 40, 10 22 C 14 14, 30 9, 44 8" fill="none" stroke="#F28CC0" stroke-width="3.2" stroke-linecap="round"/></svg>'
@@ -16,7 +16,7 @@ ME = [
     ("Любимый цвет", '<span class="ans">чёрный <i class="chip" style="background:#231F2B"></i></span><span class="aside">в нём все мои контуры ♡</span>'),
     ("Любимое время года", choice(["зима", "весна", "лето", "осень"], "весна")),
     ("Любимая вкусняшка", '<span class="ans">пирожное «Картошка»</span>'),
-    ("Если бы ты была животным — кем?", '<span class="ans">лисичкой</span>'),
+    ("Какое животное тебе ближе всего?", '<span class="ans">лисичкой</span>'),
     ("О чём мечтаешь?", '<span class="ans">о мире во всём мире</span>'),
     ("Любимая песня", '<span class="ans">2hollis — Heaven Speaker</span>'),
     ("Рассвет или закат?", choice(["рассвет", "закат"], "рассвет")),
@@ -48,7 +48,7 @@ BODY = f'''
 
   <div class="spread" data-i="0" id="me" aria-label="Обо мне">
     <section class="page left lined">
-      <h2 id="h-me" class="ph amore">Обо мне</h2>
+      <h2 id="h-me" class="ph amore">Обо мне<img class="sketch-walk" loading="lazy" decoding="async" src="assets/img/girl-bag.webp" alt="k1tsune с розовой сумкой"></h2>
       <div class="me-top">
         <div class="polaroid"><img src="assets/img/duo.webp" width="230" height="390" alt="k1tsune и лисичка — рисунок"></div>
         <div class="status"><span class="st-l">сейчас:</span> <span id="stText">свожу трек №2 (｡•ᴗ•｡)</span></div>
@@ -65,13 +65,13 @@ BODY = f'''
 
   <form class="spread" data-i="1" id="ankForm" novalidate hidden aria-label="Анкета для друзей">
     <section class="page left grid" id="anketa">
-      <h2 id="h-ank" class="ph amore ank-title">Анкета для друзей</h2>
+      <h2 id="h-ank" class="ph amore ank-title">Анкета для друзей<span class="sheet-sketch sketch-feature" role="img" aria-label="Лиса рисует карандашом" style="--sheet-size:406.0837% 313.4694%;--sheet-position:36.0248% 95.7935%;--sheet-ratio:263/245;--sheet-mask:url(img/sketch-masks/drawing-fox.svg)"></span></h2>
       <p class="ank-lead">Заполни, пожалуйста, мою анкету для друзей — хочу сохранить её себе на память (〃＾▽＾〃)</p>
       {field("name", "Как тебя называть?", 24, ph="имя или ник")}
       {field("color", "Любимый цвет")}
       {radio("season", "Любимое время года", ["зима", "весна", "лето", "осень"])}
       {field("food", "Любимая вкусняшка")}
-      {field("animal", "Если бы ты была животным — кем?")}
+      {field("animal", "Какое животное тебе ближе всего?")}
       <button type="button" class="turn prev" data-go="0">← обо мне</button>
       <span class="pgno">3</span>
     </section>
@@ -119,6 +119,7 @@ BODY = f'''
 </div>
 </div>
 
+
 <section class="board" id="friends" aria-labelledby="h-fr">
   <h2 id="h-fr" class="plate-h amore">Анкеты друзей</h2>
   <p class="board-lead">Анкеты, которые заполнили гости. Новые — сверху.</p>
@@ -128,7 +129,7 @@ BODY = f'''
 </section>
 
 <section class="board" id="wall" aria-labelledby="h-wall">
-  <h2 id="h-wall" class="plate-h amore">Стена билетов</h2>
+  <h2 id="h-wall" class="plate-h amore">Стена билетов<span class="sheet-sketch sketch-object" aria-hidden="true" style="--sheet-size:905.0847% 1163.6364%;--sheet-position:80.0000% 63.9601%;--sheet-ratio:118/66;--sheet-mask:url(img/sketch-masks/cloud.svg)"></span></h2>
   <p class="board-lead">Билеты-странички, которые нарисовали гости. <a href="design.html">Нарисовать свой</a></p>
   <p class="gnote" id="wallNote" hidden></p>
   <ul class="wall-grid" id="wallGrid"><li class="empty">Загружаю стену…</li></ul>

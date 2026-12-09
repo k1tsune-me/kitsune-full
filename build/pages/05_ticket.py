@@ -5,7 +5,8 @@ SCRIPTS = ("assets/site.js", "assets/ticket.js")
 
 BODY = f'''
 <div class="wrap page-head" style="padding-bottom:16px">
-  <div class="crumb"><a href="index.html">Главная</a> / <a href="concert.html">Концерт</a> / <span>Билет</span></div>
+  <div class="crumb"><a href="index.html">Главная</a> / <a href="concert.html">Концерт</a> / <span>Мой билет</span></div>
+  <h1>Мой билет</h1><p>Личная страница посетителя концерта</p>
 </div>
 
 <p id="ticketLoad" class="wrap" role="status">Ищем билет…</p>
@@ -13,7 +14,7 @@ BODY = f'''
 <section id="has" hidden style="padding-top:0">
   <div class="wrap">
     <ol class="steps" aria-label="Шаги покупки"><li>1. Билеты и данные</li><li>2. Демо-оплата</li><li aria-current="step">3. Твой билет</li></ol>
-    <h1 style="font-size:clamp(28px,4vw,44px)" id="hello">Ура, ты идёшь!</h1>
+    <h2 style="font-size:clamp(28px,4vw,44px)" id="hello">Ура, ты идёшь!</h2>
     <p class="lead" style="margin-bottom:24px">Учебный билет готов. Сохрани личную ссылку, чтобы открыть его на другом устройстве. <button type="button" class="mini" id="personal">Скопировать личную ссылку</button></p>
 
     <article class="ticket" aria-label="Билет">
@@ -45,7 +46,7 @@ BODY = f'''
         <a class="btn" id="toDesign" href="design.html">Нарисовать билет</a>
       </div>
       <div class="card reveal" style="--rd:.08s">
-        <h3>Позови подругу</h3>
+        <h3>Пригласи друзей</h3>
         <p class="small">Отправь ссылку — она увидит, что её зовёшь ты, и купит свой билет.</p>
         <button type="button" class="btn lilac" id="share">Отправить ссылку</button>
       </div>
@@ -62,7 +63,7 @@ BODY = f'''
 <!-- пусто: билета нет в этом браузере / ссылка без кода -->
 <section id="none" hidden style="padding-top:0">
   <div class="wrap" style="max-width:720px">
-    <h1 style="font-size:clamp(28px,4vw,44px)">Найти мой билет</h1>
+    <h2 style="font-size:clamp(28px,4vw,44px)">Найти мой билет</h2>
     <p class="lead">Введи почту из формы покупки, чтобы найти билет, сохранённый в этом браузере.</p>
     <form class="paper form" id="findForm" novalidate>
       <div class="field">

@@ -18,7 +18,8 @@ BODY = f'''
   <div class="state" id="noTicket" hidden>Билета в этом браузере пока нет — рисовать можно, но сохранить билет получится после покупки. <a class="link" href="buy.html">Купить билет</a></div>
 
   <div class="dz-stage-wrap">
-    <div class="stage" id="stage"><canvas id="cv" width="1500" height="700" aria-label="Билет, который можно нарисовать"></canvas></div>
+    <p class="rotate-hint">Для рисунка с мелкими деталями поверни телефон набок.</p>
+    <div class="ticket-viewport"><div class="stage" id="stage"><canvas id="cv" width="1500" height="700" aria-label="Билет, который можно нарисовать"></canvas></div></div>
     <div class="dz-sel" id="sel" role="group" aria-label="Выбранный элемент">
       <button type="button" data-act="up" disabled aria-label="Крупнее">＋</button>
       <button type="button" data-act="down" disabled aria-label="Мельче">－</button>

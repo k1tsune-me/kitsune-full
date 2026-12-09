@@ -3,7 +3,7 @@
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_URL = "https://k1tsune-live.vercel.app"  # поменять на свой адрес после публикации
+SITE_URL = "https://k1tsune.vercel.app"  # поменять на свой адрес после публикации
 
 # ---------- значки-рисунки (из лендинга) ----------
 def dd(path_inner, cls="", label=None):
@@ -56,7 +56,7 @@ def KF(text, style, hide_m=True):
 
 FILTERS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></svg>'
 
-NAV = [("index.html", "Главная"), ("music.html", "Музыка"), ("concert.html", "Концерт"), ("nora.html", "Дневник")]
+NAV = [("index.html", "Главная"), ("music.html", "Музыка"), ("concert.html", "Концерт"), ("nora.html", "Дневник"), ("ticket.html", "Мой билет")]
 
 def head(title, desc, page, extra_css=""):
     return f'''<!doctype html>
@@ -66,19 +66,16 @@ def head(title, desc, page, extra_css=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" type="image/png" href="assets/img/fox-mark.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE_URL}/assets/img/og-card.png">
-<meta property="og:url" content="{SITE_URL}/{page}">
+<meta property="og:url" content="{SITE_URL}/{page if page != "index.html" else ""}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFD2F1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Marck+Script&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/style.css">{extra_css}
-<script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('k1-still')==='1')document.documentElement.classList.add('still')}}catch(e){{}}</script>
+<link rel="stylesheet" href="assets/style.css?v=8">{extra_css}
+<script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('k1-still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')}}catch(e){{}}</script>
 </head>'''
 
 def top(page):
@@ -106,7 +103,7 @@ def foot(scripts=("assets/site.js",)):
       <img class="art fox" src="assets/img/fox-sleep.webp" width="245" height="250" alt="" aria-hidden="true">
       <div class="label">{dd(HEART(), "", None).replace('class="dd "', 'class="dd" style="width:18px;height:18px"')}<b>k1tsune</b><span>сделано дома<br>Москва · 2026</span><img class="label-bird" src="assets/img/songbird.svg" width="40" height="35" alt=""></div>
     </div>
-    <nav aria-label="Подвал">
+    <nav aria-label="Подвал"><details><summary>Данные в браузере</summary><p>Этот браузер хранит билет, черновик рисунка и настройки движения. Удалить их можно в настройках данных сайта. Анкеты и билеты, опубликованные в дневнике, видны другим посетителям.</p></details>
       <a href="music.html">Музыка</a><a href="concert.html">Первый концерт</a><a href="ticket.html">Найти мой билет</a><a href="nora.html">Дневник</a><a href="https://t.me/svshme" target="_blank" rel="noopener">Telegram ↗</a>
       <span class="foot-plats">{"".join(f'<a href="#" data-link="{k}">{n}</a>' for k, n, i in PLATS[1:])}</span>
     </nav>

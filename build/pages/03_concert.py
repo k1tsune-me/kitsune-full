@@ -11,7 +11,9 @@ BODY = f'''
   <div class="invite" id="invite" role="status">{ic(HEART())}<span id="inviteText">Тебя зовут на концерт ♡</span></div>
   <div class="gig-date" aria-hidden="true">29<span>мая</span></div>
   {PX("star", "--s:32px;right:28%;top:13%", anim="inked")}
-  <h1 class="amore">Первый концерт</h1>
+  <h1 class="amore">Первый концерт <span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2483.7209% 1181.5385%;--sheet-position:54.7317% 10.8108%;--sheet-ratio:43/65;--sheet-mask:url(img/sketch-masks/tall-pink-note.svg)"></span></h1>
+  <p><time datetime="2027-05-29T19:00">29 мая · 19:00</time> · Москва</p>
+  <a id="concertBuy" class="btn pink" href="buy.html" data-invite-checkout>Купить билет · 1 000 ₽</a>
   <p class="lead">Маленький вечер для своих: живой звук, новые треки и разговоры после.</p>
 </div>
 
@@ -34,7 +36,7 @@ BODY = f'''
         </div>
         <div class="btns" id="buyBtns" style="margin-top:14px">
           <a class="btn pink" href="buy.html" id="buyBtn" data-invite-checkout>Купить билет</a>
-          <a class="link" href="ticket.html">Уже купила? Найти билет</a>
+          <a class="link" href="ticket.html">Уже есть билет? Открыть</a>
         </div>
         <div class="state" id="soldout" hidden style="margin-top:16px">
           <b>Билеты закончились.</b> Оставь почту в листе ожидания.
@@ -44,7 +46,7 @@ BODY = f'''
 
     </div>
 
-    <div class="ticket-gallery"><h2>Каким будет твой билет?</h2><p>После покупки оформи билет по-своему. Вот несколько примеров с рисунками, наклейками и надписями.</p>    <div class="tickets-ex reveal" style="--rd:.1s" aria-label="Примеры билетов, нарисованных в конструкторе">
+    <div class="ticket-gallery"><h2>Каким будет твой билет? <span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2738.4615% 1786.0465%;--sheet-position:52.9640% 24.2759%;--sheet-ratio:39/43;--sheet-mask:url(img/sketch-masks/outlined-heart.svg)"></span></h2><p>После покупки оформи билет по-своему. Вот несколько примеров с рисунками, наклейками и надписями.</p>    <div class="tickets-ex reveal" style="--rd:.1s" aria-label="Примеры билетов, нарисованных в конструкторе">
       <div class="mtk grid" style="--tint:#FDFEF9;--rot:-4deg">
         <span class="mtk-tape" style="background-color:rgba(208,243,236,.9)"></span>
         <div class="mtk-sheet"><img src="assets/img/fox-wave.webp" width="269" height="341" alt=""><span class="mtk-txt">иду!!</span></div>
@@ -65,15 +67,16 @@ BODY = f'''
   </div>
 </section>
 
+
 <section aria-labelledby="h-faq">
   <div class="wrap" style="max-width:820px">
     <p class="eyebrow mint reveal">Вопросы</p>
-    <h2 id="h-faq" class="reveal">Что нужно знать</h2>
-    <details class="faq reveal"><summary>Сколько стоит билет?</summary><div>1000 ₽ за билет. Сборов сверху нет: сумма на этой странице и при оплате одна и та же.</div></details>
-    <details class="faq reveal"><summary>Можно купить на компанию?</summary><div>Да, до 4 билетов в одном заказе. А ещё после покупки можно отправить подруге ссылку — она купит свой билет и нарисует его сама.</div></details>
+    <h2 id="h-faq" class="reveal">Что нужно знать <span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:1780.0000% 1396.3636%;--sheet-position:79.8611% 6.3114%;--sheet-ratio:60/55;--sheet-mask:url(img/sketch-masks/paired-notes.svg)"></span></h2>
+    <details class="faq reveal"><summary>Сколько стоит билет? <span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2966.6667% 1828.5714%;--sheet-position:79.5543% 22.3140%;--sheet-ratio:36/42;--sheet-mask:url(img/sketch-masks/pink-heart.svg)"></span></summary><div>1000 ₽ за билет. Сборов сверху нет: сумма на этой странице и при оплате одна и та же.</div></details>
+    <details class="faq reveal"><summary>Можно купить на компанию? <span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2094.1176% 1505.8824%;--sheet-position:52.2124% 63.7378%;--sheet-ratio:51/51;--sheet-mask:url(img/sketch-masks/outlined-star.svg)"></span></summary><div>Да, до 4 билетов в одном заказе. А ещё после покупки можно поделиться ссылкой с друзьями — каждый билет можно оформить отдельно.</div></details>
     <details class="faq reveal"><summary>Когда я узнаю адрес?</summary><div>Адрес и маршрут появятся на странице билета сразу после учебной покупки.</div></details>
     <details class="faq reveal" id="refund"><summary>Можно вернуть билет?</summary><div>Да, по закону о возврате билетов на концерты: не позже чем за 10 дней — 100%, за 5–9 дней — 50%, за 3–4 дня — 30%. Позже вернуть нельзя, кроме уважительных причин. Если концерт перенесут или отменят — вернём всё.</div></details>
-    <details class="faq reveal"><summary>Как снова открыть билет?</summary><div>Открой <a class="link" href="ticket.html">страницу билета</a> по личной ссылке с любого устройства. В браузере покупки его также можно найти по почте.</div></details>
+    <details class="faq reveal"><summary>Как снова открыть билет? {dd(HEART("#dfb4e9"), "faq-heart")}</summary><div>Открой <a class="link" href="ticket.html">страницу билета</a> по личной ссылке с любого устройства. В браузере покупки его также можно найти по почте.</div></details>
   </div>
 </section>
 '''

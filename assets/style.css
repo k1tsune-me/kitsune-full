@@ -1312,3 +1312,91 @@ a.link, .foot nav a, .crumb a { text-decoration: underline; text-underline-offse
   .gig h1 { font-size: clamp(36px, 10vw, 46px); }
   .hero .copy h1 { line-height: 1.12; }
 }
+
+/* Общий подвал и иллюстрации рядом с контентом */
+.foot nav { align-items: flex-start; gap: 4px 16px; }
+.foot .foot-data { flex: 0 1 auto; }
+.foot .foot-data summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.foot .foot-data summary::-webkit-details-marker { display: none; }
+.foot .foot-data summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.foot .foot-data[open] summary::before { transform: rotate(225deg); }
+.foot .foot-data p { max-width: 32ch; margin: 0 0 10px 14px; font-size: 14px; font-weight: 500; }
+.foot .still-btn { margin: 0; min-height: 44px; }
+.foot summary:focus-visible { outline: 3px solid #6042a2; outline-offset: 3px; }
+
+.gig.collage-head { padding-right: clamp(16px, 3vw, 48px); }
+.gig-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(90px, 16vw, 185px);
+  align-items: center;
+  gap: clamp(8px, 4vw, 50px);
+}
+.gig-intro .lead { margin-bottom: 0; }
+.gig-art {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 17vw, 204px);
+  object-fit: contain;
+  align-self: end;
+}
+#buyBox .ticket-pal {
+  display: block;
+  width: clamp(45px, 7vw, 76px);
+  top: 9px;
+  right: 12px;
+  animation: none;
+  rotate: 0deg;
+}
+#buyBox .price { padding-right: 64px; }
+.ticket-lookup {
+  display: grid;
+  grid-template-columns: minmax(0, 650px) minmax(90px, 220px);
+  align-items: center;
+  gap: clamp(20px, 5vw, 70px);
+}
+.lookup-copy { min-width: 0; }
+.lookup-art { width: 100%; height: auto; }
+.ticket .design { width: min(100%, 290px); }
+
+.dz-head { display: grid; justify-items: start; gap: 8px; }
+.dz-head .dz-act { justify-content: flex-start; margin: 4px 0 0; }
+.dz-lead { max-width: 70ch; }
+.dz-tools { border-radius: 18px; box-shadow: none; }
+
+@media (min-width: 761px) {
+  #buyForm + .summary { min-width: 0; }
+  #buyForm + .summary dl { column-gap: 12px; }
+}
+@media (max-width: 760px) {
+  .foot nav { gap: 2px 12px; }
+  .gig-intro .lead { font-size: 16px; }
+  .ticket-lookup { grid-template-columns: minmax(0, 1fr) clamp(48px, 19vw, 90px); gap: 10px; }
+  .lookup-copy { display: contents; }
+  .lookup-copy .lead { margin: 0; font-size: 16px; }
+  .lookup-copy form { grid-row: 2; grid-column: 1 / -1; }
+  .lookup-art { grid-row: 1; grid-column: 2; }
+}
+@media (max-width: 350px) {
+  .foot nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    font-size: 13px;
+  }
+  .foot nav > a, .foot .foot-data summary { justify-content: center; }
+  .foot .still-btn { grid-column: 1 / -1; justify-self: center; }
+}

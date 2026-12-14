@@ -74,7 +74,7 @@ def head(title, desc, page, extra_css=""):
 <meta property="og:url" content="{SITE_URL}/{page if page != "index.html" else ""}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFD2F1">
-<link rel="stylesheet" href="assets/style.css?v=9">{extra_css}
+<link rel="stylesheet" href="assets/style.css?v=10">{extra_css}
 <script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('k1-still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')}}catch(e){{}}</script>
 </head>'''
 
@@ -103,7 +103,8 @@ def foot(scripts=("assets/site.js",)):
       <img class="art fox" src="assets/img/fox-sleep.webp" width="245" height="250" alt="" aria-hidden="true">
       <div class="label">{dd(HEART(), "", None).replace('class="dd "', 'class="dd" style="width:18px;height:18px"')}<b>k1tsune</b><span>сделано дома<br>Москва · 2026</span><img class="label-bird" src="assets/img/songbird.svg" width="40" height="35" alt=""></div>
     </div>
-    <nav aria-label="Подвал"><details><summary>Данные в браузере</summary><p>Этот браузер хранит билет, черновик рисунка и настройки движения. Удалить их можно в настройках данных сайта. Публикации видны всем. Записи с пометкой «В этом браузере» доступны только здесь.</p></details>
+    <nav aria-label="Подвал">
+      <details class="foot-data"><summary>Данные в браузере</summary><p>Этот браузер хранит билет, черновик рисунка и настройки движения. Удалить их можно в настройках данных сайта. Публикации видны всем. Записи с пометкой «В этом браузере» доступны только здесь.</p></details>
       <a href="concert.html">Первый концерт</a><a href="nora.html">Дневник</a><a href="https://t.me/svshme" target="_blank" rel="noopener">Telegram ↗</a>
 
       <button type="button" class="still-btn" id="still" aria-pressed="false">⏸ пауза</button>

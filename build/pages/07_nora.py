@@ -2,7 +2,7 @@ FILE = "nora.html"
 TITLE = "Лисий дневник — k1tsune"
 DESC = "Лисий дневник k1tsune в духе нулевых: страничка «Обо мне», анкета для друзей и стена билетов."
 SCRIPTS = ("assets/site.js", "assets/nora.js")
-EXTRA_CSS = '\n<link rel="stylesheet" href="assets/nora.css?v=2">'
+EXTRA_CSS = '\n<link rel="stylesheet" href="assets/nora.css?v=3">'
 
 # обведённый от руки вариант (для вопросов с выбором)
 CIRCLE = '<svg class="circ" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 26 C 6 10, 60 2, 104 12 C 120 18, 114 40, 70 45 C 30 49, 4 40, 10 22 C 14 14, 30 9, 44 8" fill="none" stroke="#F28CC0" stroke-width="3.2" stroke-linecap="round"/></svg>'

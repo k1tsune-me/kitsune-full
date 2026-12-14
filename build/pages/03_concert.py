@@ -9,11 +9,13 @@ BODY = f'''
 <div class="wrap page-head collage-head gig" style="padding-bottom:12px">
   <div class="crumb"><a href="index.html">Главная</a> / <span>Концерт</span></div>
   <div class="invite" id="invite" role="status">{ic(HEART())}<span id="inviteText">Тебя зовут на концерт ♡</span></div>
-  <div class="gig-date" aria-hidden="true">29<span>мая</span></div>
-  {PX("star", "--s:32px;right:28%;top:13%", anim="inked")}
-  <h1 class="amore">Первый концерт</h1>
-
-  <p class="lead">Маленький вечер для своих: живой звук, новые треки и разговоры после.</p>
+  <div class="gig-intro">
+    <div>
+      <h1 class="amore">Первый концерт</h1>
+      <p class="lead">Маленький вечер для своих: живой звук, новые треки и разговоры после.</p>
+    </div>
+    <img class="gig-art" src="assets/img/girl-bag.webp" alt="">
+  </div>
 </div>
 
 <section style="padding-top:12px" aria-label="Билеты">

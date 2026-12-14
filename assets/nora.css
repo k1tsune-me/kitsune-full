@@ -350,3 +350,14 @@ body:has(.nora-page) { background: #e9f8f2; }
   .book .spread[data-i="1"] .ank-lead { font-size: 14px; line-height: 1.4; }
   .book-wrap .book.is-closed { min-height: 440px; }
 }
+
+/* Карточки фотографий и анкет на одной сетке */
+.stack, .wall-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+}
+.wall-grid li:nth-child(n) { transform: none; border-radius: 12px; box-shadow: none; }
+.wall-grid img { border-radius: 8px; }
+.wall-grid span { white-space: normal; overflow-wrap: anywhere; }
+.board .card-a :is(h3, dd) { overflow-wrap: anywhere; }
+.board .gnote { max-width: 62ch; margin-inline: auto; }

@@ -62,19 +62,21 @@ BODY = f'''
 
 <!-- пусто: билета нет в этом браузере / ссылка без кода -->
 <section id="none" hidden style="padding-top:0">
-  <div class="wrap" style="max-width:720px">
-
-    <p class="lead">Введи почту из заказа. Если покупка была на другом устройстве, открой личную ссылку на билет.</p>
-    <form class="paper form" id="findForm" novalidate>
-      <div class="field">
-        <label for="fEmail">Почта</label>
-        <input id="fEmail" type="email" autocomplete="email" inputmode="email" required>
-        <p class="err" id="fErr"></p>
-      </div>
-      <button class="btn pink" type="submit">Найти билет</button>
-      <div class="state ok" id="fOk" hidden role="status"></div>
-      <div class="state" id="fNo" hidden role="status"><b>В этом браузере нет билета на эту почту.</b> Проверь адрес или открой сайт в браузере, где был оформлен билет. Если билета ещё нет, <a class="link" href="concert.html">перейди к концерту</a>.</div>
-    </form>
+  <div class="wrap ticket-lookup">
+    <div class="lookup-copy">
+      <p class="lead">Введи почту из заказа. Если покупка была на другом устройстве, открой личную ссылку на билет.</p>
+      <form class="paper form" id="findForm" novalidate>
+        <div class="field">
+          <label for="fEmail">Почта</label>
+          <input id="fEmail" type="email" autocomplete="email" inputmode="email" required>
+          <p class="err" id="fErr"></p>
+        </div>
+        <button class="btn pink" type="submit">Найти билет</button>
+        <div class="state ok" id="fOk" hidden role="status"></div>
+        <div class="state" id="fNo" hidden role="status"><b>В этом браузере нет билета на эту почту.</b> Проверь адрес или открой сайт в браузере, где был оформлен билет. Если билета ещё нет, <a class="link" href="concert.html">перейди к концерту</a>.</div>
+      </form>
+    </div>
+    <img class="lookup-art" src="assets/img/fox-sleep.webp" width="245" height="250" alt="">
   </div>
 </section>
 '''

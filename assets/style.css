@@ -136,30 +136,36 @@ img.art { display: block; height: auto; filter: drop-shadow(3px 5px 0 rgba(35,31
 .who .fox { width: 170px; justify-self: center; transform: rotate(-4deg); }
 .who .def { font-size: 16px; color: var(--grey-text); }
 .mint-grid { background: var(--mint); background-image: linear-gradient(rgba(35,31,43,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(35,31,43,.06) 1px, transparent 1px); background-size: 26px 26px; border-bottom: var(--line); }
-.switch { display: inline-flex; border: var(--line); border-radius: 999px; background: var(--cream); padding: 4px; margin-bottom: 24px; box-shadow: 3px 4px 0 var(--ink); }
-.switch button { font: 700 15px var(--body); color: var(--ink); border: 0; background: transparent; min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: var(--paw-ptr, pointer); transition: background .2s; }
-.switch button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
-.daw { background: var(--ink); border: var(--line); border-radius: var(--wob); padding: 14px 18px 18px; box-shadow: var(--soft); }
-.daw-top { display: flex; align-items: center; gap: 10px; font-family: var(--head); color: var(--grey); font-size: 15px; padding: 2px 2px 12px; border-bottom: 2px dashed rgba(167,168,165,.5); margin-bottom: 8px; }
-.daw-top i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.lane { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; padding: 5px 0; }
-.lane .name { color: var(--cream); font-family: var(--head); font-size: 14px; }
-.clip { min-height: 46px; border-radius: 12px; border: 2px solid var(--grey); background: repeating-linear-gradient(90deg, rgba(167,168,165,.18) 0 5px, transparent 5px 11px); display: flex; align-items: center; padding: 6px 14px; color: var(--grey); font-weight: 700; font-size: 15px; transition: background-color .35s, color .35s, border-color .35s; transition-delay: var(--dl, 0s); }
-.daw.mine .clip { border-color: var(--cream); color: var(--ink); }
-.daw.mine .lane:nth-child(3n+2) .clip { background-color: var(--pink); }
-.daw.mine .lane:nth-child(3n) .clip { background-color: var(--lilac); }
-.daw.mine .lane:nth-child(3n+1) .clip { background-color: var(--mint); }
-@media (max-width: 760px) { .lane { grid-template-columns: 1fr; gap: 4px; } .who .grid { grid-template-columns: 1fr; gap: 28px; } }
-.lilac-check { background: repeating-linear-gradient(0deg, rgba(241,217,251,.6) 0 20px, transparent 20px 40px), repeating-linear-gradient(90deg, rgba(241,217,251,.6) 0 20px, transparent 20px 40px), var(--cream); border-bottom: var(--line); }
-.own .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.tcards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.tc { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; background: var(--cream); border: var(--line); border-radius: var(--wob-s); box-shadow: var(--soft); padding: 14px 18px 14px 14px; }
-.tc:nth-child(2) { margin-left: 18px; }
-.tc .ic { width: 52px; height: 52px; padding: 8px; border: 2px solid var(--ink); border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px; }
-.tc:nth-child(1) .ic { background: var(--hatch-pink), var(--pink); } .tc:nth-child(2) .ic { background: var(--hatch-lilac), var(--lilac); } .tc:nth-child(3) .ic { background: var(--hatch-mint), var(--mint); }
-.tc b { display: block; font-family: var(--head); font-size: 17px; line-height: 1.2; }
-.tc span { display: block; font-size: 15px; line-height: 1.4; color: var(--grey-text); margin-top: 4px; }
-@media (max-width: 760px) { .own .grid { grid-template-columns: 1fr; gap: 28px; } .tc:nth-child(2) { margin-left: 0; } }
+.studio-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+}
+.studio-story h2 { max-width: 16ch; text-wrap: balance; }
+.studio-story p { margin: 0; max-width: 40ch; }
+.studio-story .beat-pals { width: clamp(144px, 15vw, 190px); margin-top: 16px; }
+.song-themes { list-style: none; padding: 0; margin: 0; }
+.song-themes li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  color: #504554;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.song-themes li + li { border-top: 1px dashed #88aba1; }
+.song-themes .ic { width: 100%; height: auto; }
+.song-themes b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 4px; }
+@media (max-width: 760px) {
+  .who .grid { grid-template-columns: 1fr; gap: 28px; }
+  .studio-story { grid-template-columns: 1fr; gap: 0; }
+  .studio-story p { font-size: 16px; line-height: 1.5; }
+  .studio-story .beat-pals { width: 124px; margin: 12px auto 0; }
+  .song-themes li { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .song-themes b { font-size: 18px; }
+}
 .final { text-align: center; }
 .final .answer { font-family: var(--head); font-weight: 800; font-size: clamp(26px, 4vw, 46px); line-height: 1.14; max-width: 17em; margin: 0 auto 26px; }
 .final p { margin: 0 auto 26px; }
@@ -475,7 +481,7 @@ section { overflow: clip; }
 @media (max-width: 520px) { .snip { grid-template-columns: 1fr; justify-items: start; } }
 
 /* общие мелочи */
-.plate .ic svg, .tc .ic { filter: none; }
+.plate .ic svg { filter: none; }
 .btn { border-radius: 999px 880px 999px 920px / 900px 999px 940px 999px; }
 .top { border-bottom: var(--line); }
 .foot { border-top: var(--line); }
@@ -763,7 +769,6 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
 @media(prefers-reduced-motion:reduce){:is(.bunny-pal,.cat-pal,.ticket-pal,.sketch-pal){animation:none;}}
 @media(max-width:670px){.live-poster{grid-template-columns:1fr;}.poster-art{grid-row:1;height:140px;min-height:0;width:min(75%,230px);justify-self:end;margin:-12px 0 0;}.record-disc{width:63%;}.bunny-pal{width:51%;}.cat-pal{width:36%;}.poster-copy .btns{gap:15px;}.gig-date{right:7%;}}
 
-.studio-intro { display:grid;grid-template-columns:minmax(0,1fr) clamp(155px,24vw,280px);align-items:end;gap:12px; }
 .beat-pals { position:relative;align-self:end;width:100%;aspect-ratio:1.65;pointer-events:none; }
 .beat-bear,.beat-bird,.label-bird {position:absolute;filter:drop-shadow(1px 1px 0 #fffaf1) drop-shadow(-1px -1px 0 #fffaf1);animation:studio-bounce 3.2s ease-in-out infinite;transform-origin:center bottom;}
 .beat-bear {width:75%;bottom:-3px;left:4%;}
@@ -771,7 +776,6 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
 .foot .label {position:relative;}
 .label-bird {right:10px;bottom:calc(100% - 5px);animation-duration:5.6s;}
 @keyframes studio-bounce {0%,15%,32%,100%{transform:translateY(0)}8%{transform:translateY(-8px) rotate(-3deg)}23%{transform:translateY(-3px) rotate(2deg)}}
-@media(max-width:700px){.studio-intro{grid-template-columns:1fr;gap:0;}.beat-pals{width:128px;justify-self:end;margin-top:8px;}.studio-intro .switch{margin-bottom:0;}}
 @media(prefers-reduced-motion:reduce){.beat-bear,.beat-bird,.label-bird{animation:none;}}
 .still :is(.beat-bear,.beat-bird,.label-bird){animation:none;}
 .foot-plats:not(:has(a:not([aria-disabled="true"]))) {display:none;}
@@ -796,12 +800,6 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
 #pod-flip {width:46px;border-radius:50%;background:#e8dce4;border:1px solid #bcabb7;color:#854369}
 .pod-wheel button:focus-visible,.pod-entry:focus-visible {outline:3px solid #7f4672;outline-offset:1px}
 .ticket-gallery h2 {margin-top:0}
-#track .beat-bear {animation:none}
-@media (prefers-reduced-motion:no-preference) {
-  html:not(.still) #track.beat-change .beat-bear {animation:studio-bounce .78s ease-out 1}
-  html:not(.still) .beat-change .lane .clip {animation:lane-ink .35s ease-out var(--dl) 1}
-}
-@keyframes lane-ink {from {transform:translateX(-4px);filter:brightness(.85)}to {transform:translateX(0);filter:brightness(1)}}
 @media(max-width:720px){.pod-studio{grid-template-columns:1fr;padding-block:22px 40px;gap:20px}.pod-mat{padding-block:20px}}
 
 .pod-mat {padding:32px 12px 64px 78px}
@@ -865,7 +863,7 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
   .hero {padding:16px 0}
   .hero .wrap {gap:16px}
   .hero h1 {font-size:clamp(25px,7vw,34px);line-height:1.04;margin:0 0 8px}
-  .hero .sub,.studio-intro .lead,.own p,.who .paper p {font-size:15px;line-height:1.35;margin:0 0 10px}
+  .hero .sub,.who .paper p {font-size:15px;line-height:1.35;margin:0 0 10px}
   .hero .btns {gap:8px}
   .hero .btn {padding:6px 12px;font-size:14px}
   .hero .next {margin-top:8px;font-size:13px;padding:4px 9px}
@@ -880,25 +878,14 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
   .sketch .tape-s.b {right:-9px;bottom:22%}
   .sketch .rec {left:9%;top:8%;font-size:12px}
   .sketch > .px {display:none}
-  .who .grid,.own .grid {gap:12px}
-  .who .paper,.daw {padding:12px}
+  .who .grid {gap:12px}
+  .who .paper {padding:12px}
   .who .grid>.reveal:last-child {display:flex;align-items:center;justify-content:center;gap:12px}
   .who .fox {width:auto;height:clamp(64px,12svh,94px)}
   .who .grid>.reveal:last-child>.px {display:none}
   .who .note {margin:0!important;font-size:19px}
-  main :is(.who,.own,#track) h2 {font-size:clamp(23px,6vw,32px);line-height:1.1;margin:0 0 8px}
-  main :is(.who,.own,#track) .eyebrow {font-size:24px;margin:0 0 4px}
-  .studio-intro {position:relative}
-  .studio-intro .beat-pals {position:absolute;width:52px;top:-3px;right:2px;margin:0}
-  .studio-intro .switch {margin:0 0 8px}
-  #track .lane {grid-template-columns:74px 1fr;gap:6px;padding:2px 0}
-  #track .clip {min-height:31px;font-size:13px;line-height:1.15;padding:4px 7px}
-  #track .name {font-size:12px}
-  .daw-top {margin-bottom:5px;padding-bottom:5px}
-  .tcards {gap:7px}
-  .tc {grid-template-columns:34px 1fr;padding:7px 10px;gap:10px}
-  .tc .ic {width:34px;height:34px;padding:4px}
-  .tc span {font-size:14px;line-height:1.25;margin-top:1px}
+  main :is(.who,#track) h2 {font-size:clamp(23px,6vw,32px);line-height:1.1;margin:0 0 8px}
+  main :is(.who,#track) .eyebrow {font-size:24px;margin:0 0 4px}
   .poster-art>.px {display:none}
   .poster-art {height:112px}
   .foot .still-btn {position:static!important;margin-top:12px}
@@ -954,12 +941,9 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
 }
 @media(max-width:360px) {
   .hero .btn {font-size:12px;padding:4px 8px}
-  .who .grid,.own .grid {gap:5px}
-  main :is(.who,.own,#track) {padding:10px 0}
-  .studio-intro .lead,.own p,.who .paper p {font-size:14px}
-  #track .lane {grid-template-columns:66px 1fr}
-  .own .tc {padding:4px 6px;grid-template-columns:26px 1fr}
-  .own .tc .ic {width:26px;height:26px}
+  .who .grid {gap:5px}
+  main :is(.who,#track) {padding:10px 0}
+  .who .paper p {font-size:14px}
 }
 @media(max-width:760px) and (max-height:680px){
   .pod-intro .crumb {display:none}
@@ -976,10 +960,6 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
   .hero .btns a {padding-inline:3px;line-height:1.15;text-align:center}
   .hero .next {line-height:1.2}
   .hero .sketch {height:134px;min-height:0}
-  #track .switch button {font-size:13px;padding:4px 10px}
-  #track .clip {min-height:27px;padding-block:2px}
-  #track .daw-top {margin:0;padding:0 0 4px}
-  #track .lane {padding-block:1px}
   #buyForm {gap:3px;padding:8px}
   #buyForm+.summary {padding:5px 8px 8px}
   .poster-art {height:76px;width:140px}
@@ -989,11 +969,9 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
   .pod-intro .lead {display:none}
 }
 @media(max-width:360px) {
-  main .who .grid,main .own .grid {gap:4px}
+  main .who .grid {gap:4px}
   .who .fox {height:45px}
   .who .paper {padding:8px}
-  .own .tc span {line-height:1.16;margin-top:0}
-  .own .grid>div>p.reveal {margin-bottom:5px!important}
   main .finale {padding-bottom:54px}
 }
 
@@ -1022,7 +1000,6 @@ html.pg-out main, html.pg-out .foot { transition: opacity .2s ease-in, transform
   }
   main:has(> .hero) > section > .wrap { width: 100%; }
   main > .hero .sketch { height: clamp(134px, 30svh, 245px); }
-  #track .lane { grid-template-columns: minmax(82px, 27%) minmax(0,1fr); }
 }
 @media (max-width:760px) {
   .pod-mat { padding-left: 72px; }
@@ -1112,8 +1089,6 @@ html.still .wm.draw path {stroke-dashoffset:0}
  .ticket-viewport {overflow:hidden;width:100%}
 
  .stage canvas {touch-action:none}
- #track .lane {padding-block:5px}
- #track .name {font-size:16px}
 }
 
 main:has(> .hero) > section:not(.hero) {content-visibility:auto;contain-intrinsic-size:auto 480px}
@@ -1129,11 +1104,6 @@ main:has(> .hero) > section:not(.hero) {content-visibility:auto;contain-intrinsi
 .pod-decals {z-index:0}
 .pod-lcd,.pod-wheel {position:relative;z-index:1}
 
-#track .switch {border-radius:16px;padding:4px;gap:4px;background:#fff9f3}
-#track .switch button {border-radius:12px}
-#track .switch button[aria-pressed=false] {color:#352f38;background:#e6f4ee;box-shadow:inset 0 0 0 1px #91afa6}
-#track .switch button span {display:inline-block;transition:transform .18s ease}
-#track .switch button:hover span {transform:translateX(3px)}
 .rotate-hint {display:none}
 @media (max-width:900px) and (orientation:portrait) {
  .rotate-hint {display:block;margin:0 0 8px;color:#504554;font-size:14px;line-height:1.4}

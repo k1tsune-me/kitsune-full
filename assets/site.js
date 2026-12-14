@@ -80,25 +80,6 @@
     });
   }
 
-  // «Кто сделал этот трек»
-  var daw = document.getElementById('daw');
-  document.querySelectorAll('.switch button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.getAttribute('aria-pressed') === 'true') return;
-      var studio = document.getElementById('track');
-      studio.classList.remove('beat-change');
-      void studio.offsetWidth;
-      studio.classList.add('beat-change');
-      var mine = b.dataset.mode === 'mine';
-      document.querySelectorAll('.switch button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      if (daw) {
-        daw.classList.toggle('mine', mine);
-        document.getElementById('mix-name').textContent = mine ? 'Трек 01 · домашняя сессия k1tsune' : 'Трек 01 · командная запись';
-        daw.querySelectorAll('.clip').forEach(function (c) { c.textContent = mine ? c.dataset.mine : c.dataset.often; });
-      }
-    });
-  });
-
   // лёгкий параллакс: двигаются только наклейки и картинки, текст стоит на месте
   var parEls = [].slice.call(document.querySelectorAll('.px, .kf, [data-par]'));
   if (parEls.length && !K1.reduce) {

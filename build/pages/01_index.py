@@ -62,49 +62,20 @@ BODY = f'''
 </section>
 
 <section class="mint-grid on-color" id="track" aria-labelledby="h-track">
-  <div class="wrap">
-    <div class="studio-intro"><div>
-    <p class="eyebrow pink reveal">Процесс</p>
-    <h2 id="h-track" class="reveal">Кто сделал этот трек</h2>
-    <p class="lead reveal">Над одним треком часто работает целая команда. У меня вместо команды — одна домашняя студия.</p>
-    <div class="switch reveal" role="group" aria-label="Сравнение">
-      <button type="button" data-mode="often" aria-pressed="true">В команде</button>
-      <button type="button" data-mode="mine" aria-pressed="false">У k1tsune <span aria-hidden="true">→</span></button>
-    </div>
-    </div><div class="beat-pals" aria-hidden="true">
-      <img class="beat-bear" src="assets/img/beat-bear.svg" alt="">
-      <img class="beat-bird" src="assets/img/songbird.svg" alt="">
-      {PX("note","--s:28px;right:9%;top:13%;--d:.35s",anim="hop")}
-      {PX("spark","--s:22px;left:8%;top:27%;--d:1.2s",anim="float")}
-    </div></div>
-    <div class="daw reveal" id="daw">
-      <div class="daw-top"><i style="background:#FFD2F1"></i><i style="background:#F1D9FB"></i><i style="background:#D0F3EC"></i> <span id="mix-name" aria-live="polite">Трек 01 · командная запись</span></div>
-      <div class="lane"><div class="name">Бит</div><div class="clip" style="--dl:0s" data-often="купленный бит" data-mine="собираю сама в Ableton">купленный бит</div></div>
-      <div class="lane"><div class="name">Текст</div><div class="clip" style="--dl:.08s" data-often="автор-песенник" data-mine="пишу про себя, а иногда придумываю истории">автор-песенник</div></div>
-      <div class="lane"><div class="name">Вокал</div><div class="clip" style="--dl:.16s" data-often="правка голоса с помощью ИИ" data-mine="записываю дома, в свой микрофон">правка голоса с помощью ИИ</div></div>
-      <div class="lane"><div class="name">Сведение</div><div class="clip" style="--dl:.24s" data-often="звукорежиссёр" data-mine="свожу сама на своих мониторах">звукорежиссёр</div></div>
-      <div class="lane"><div class="name">Мастеринг</div><div class="clip" style="--dl:.32s" data-often="студия мастеринга" data-mine="довожу звук сама">студия мастеринга</div></div>
-      <div class="lane"><div class="name">Релиз</div><div class="clip" style="--dl:.4s" data-often="лейбл и релиз-менеджер" data-mine="питч, обложка, дата выхода — тоже на мне">лейбл и релиз-менеджер</div></div>
-    </div>
-  </div>
-</section>
-
-<div class="sketch-band sketch-band-motifs"><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2886.4865% 1969.2308%;--sheet-position:3.8797% 4.9383%;--sheet-ratio:37/39;--sheet-mask:url(img/sketch-masks/charcoal-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2373.3333% 1600.0000%;--sheet-position:22.6784% 6.3889%;--sheet-ratio:45/48;--sheet-mask:url(img/sketch-masks/pink-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2373.3333% 1669.5652%;--sheet-position:29.4233% 4.7091%;--sheet-ratio:45/46;--sheet-mask:url(img/sketch-masks/silver-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:3051.4286% 2021.0526%;--sheet-position:25.6534% 16.3014%;--sheet-ratio:35/38;--sheet-mask:url(img/sketch-masks/lilac-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:3560.0000% 2258.8235%;--sheet-position:4.4316% 27.2480%;--sheet-ratio:30/34;--sheet-mask:url(img/sketch-masks/tiny-pink-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2542.8571% 1219.0476%;--sheet-position:29.9220% 30.2128%;--sheet-ratio:42/63;--sheet-mask:url(img/sketch-masks/outlined-note.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2373.3333% 1669.5652%;--sheet-position:2.9326% 36.8421%;--sheet-ratio:45/46;--sheet-mask:url(img/sketch-masks/left-silver-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2272.3404% 1505.8824%;--sheet-position:3.8198% 49.9303%;--sheet-ratio:47/51;--sheet-mask:url(img/sketch-masks/lower-charcoal-star.svg)"></span><span class="sheet-sketch sketch-mark" aria-hidden="true" style="--sheet-size:2542.8571% 1745.4545%;--sheet-position:29.1423% 63.1215%;--sheet-ratio:42/44;--sheet-mask:url(img/sketch-masks/lower-silver-star.svg)"></span></div>
-<section class="lilac-check own on-color" aria-labelledby="h-own">
-  <div class="wrap grid">
-    <div class="reveal">
-      <p class="eyebrow pink">О чём песни</p>
-      <h2 id="h-own">Музыки много, а человека в ней не слышно</h2>
-      <p>Меня раздражает вылизанность и неискренность. Не хватает стильной музыки, через которую чувствуешь связь с тем, кто её сделал.</p>
-    </div>
+  <div class="wrap studio-story">
     <div>
-      <p class="reveal" style="font-weight:700;font-size:clamp(20px,2.4vw,26px);margin-bottom:14px">Моя музыка про</p>
-      <ul class="tcards">
-        <li class="tc reveal">{dd(FLOWER, "ic")}<div><b>обычную жизнь</b><span>утро, дорога, дела — то, о чём обычно не пишут песен</span></div></li>
-        <li class="tc reveal" style="--rd:.08s">{dd(STAR("#C9A7EE"), "ic")}<div><b>трудный выбор в пути</b><span>когда нужно решиться и не знаешь, чем всё кончится</span></div></li>
-        <li class="tc reveal" style="--rd:.16s">{dd(HEART(), "ic")}<div><b>радость в простом</b><span>маленькие вещи, от которых становится тепло</span></div></li>
-      </ul>
+      <h2 id="h-track">Песни из домашней студии</h2>
+      <p>Я сама собираю песни — от бита и текста до сведения. Пишу о том, что замечаю каждый день.</p>
+      <div class="beat-pals" aria-hidden="true">
+        <img class="beat-bear" src="assets/img/beat-bear.svg" alt="">
+        <img class="beat-bird" src="assets/img/songbird.svg" alt="">
+      </div>
     </div>
+    <ul class="song-themes" aria-label="О чём мои песни">
+      <li>{dd(FLOWER, "ic")}<div><b>Обычная жизнь</b>Утро, дорога и дела, о которых редко пишут песни.</div></li>
+      <li>{dd(STAR("#C9A7EE"), "ic")}<div><b>Трудный выбор</b>Когда пора решиться, а чем всё закончится, пока не знаешь.</div></li>
+      <li>{dd(HEART(), "ic")}<div><b>Радость в простом</b>Маленькие вещи, от которых становится тепло.</div></li>
+    </ul>
   </div>
 </section>
 

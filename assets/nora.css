@@ -340,3 +340,13 @@ body:has(.nora-page) {
  .book-wrap .book:not(.is-closed) {height:auto;grid-template-rows:auto auto}
  .book:not(.is-closed) > .spread:not([hidden], .mobile-sheet) {overflow:visible;height:auto}
 }
+
+body:has(.nora-page) { background: #e9f8f2; }
+.book .q .opt span { display: inline-block; border: 1px solid #886d80; background: #fffefa; }
+.book .q .opt input:checked + span { border: 1px solid var(--ink); background: #ffbadd; }
+.book .q .opt { cursor: pointer; }
+@media (max-width: 900px) {
+  .book .spread[data-i="1"] .opt span { padding: 8px; }
+  .book .spread[data-i="1"] .ank-lead { font-size: 14px; line-height: 1.4; }
+  .book-wrap .book.is-closed { min-height: 440px; }
+}

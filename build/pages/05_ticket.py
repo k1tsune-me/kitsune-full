@@ -6,7 +6,7 @@ SCRIPTS = ("assets/site.js", "assets/ticket.js")
 BODY = f'''
 <div class="wrap page-head" style="padding-bottom:16px">
   <div class="crumb"><a href="index.html">Главная</a> / <a href="concert.html">Концерт</a> / <span>Мой билет</span></div>
-  <h1>Мой билет</h1><p>Личная страница посетителя концерта</p>
+  <h1>Мой билет</h1>
 </div>
 
 <p id="ticketLoad" class="wrap" role="status">Ищем билет…</p>
@@ -56,15 +56,15 @@ BODY = f'''
         <button type="button" class="btn ghost" id="ics">Добавить в календарь</button>
       </div>
     </div>
-    <p class="small muted" style="margin-top:24px">Передумала? <a class="link" href="concert.html#refund">Правила возврата</a> · Вопросы — <a class="link" href="https://t.me/svshme" target="_blank" rel="noopener">в Telegram</a></p>
+    <p class="small muted" style="margin-top:24px">Изменились планы? <a class="link" href="concert.html#refund">Правила возврата</a> · Вопросы — <a class="link" href="https://t.me/svshme" target="_blank" rel="noopener">в Telegram</a></p>
   </div>
 </section>
 
 <!-- пусто: билета нет в этом браузере / ссылка без кода -->
 <section id="none" hidden style="padding-top:0">
   <div class="wrap" style="max-width:720px">
-    <h2 style="font-size:clamp(28px,4vw,44px)">Найти мой билет</h2>
-    <p class="lead">Введи почту из формы покупки, чтобы найти билет, сохранённый в этом браузере.</p>
+
+    <p class="lead">Введи почту из заказа. Если покупка была на другом устройстве, открой личную ссылку на билет.</p>
     <form class="paper form" id="findForm" novalidate>
       <div class="field">
         <label for="fEmail">Почта</label>
@@ -73,7 +73,7 @@ BODY = f'''
       </div>
       <button class="btn pink" type="submit">Найти билет</button>
       <div class="state ok" id="fOk" hidden role="status"></div>
-      <div class="state" id="fNo" hidden role="status"><b>В этом браузере нет билета на эту почту.</b> Проверь адрес или открой сайт в браузере, где оформляла покупку. Если билета ещё нет, <a class="link" href="concert.html">перейди к концерту</a>.</div>
+      <div class="state" id="fNo" hidden role="status"><b>В этом браузере нет билета на эту почту.</b> Проверь адрес или открой сайт в браузере, где был оформлен билет. Если билета ещё нет, <a class="link" href="concert.html">перейди к концерту</a>.</div>
     </form>
   </div>
 </section>

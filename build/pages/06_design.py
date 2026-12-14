@@ -12,9 +12,10 @@ BODY = f'''
     <div class="dz-act">
       <button type="button" class="btn pink" id="save">Сохранить билет</button>
       <button type="button" class="btn ghost" id="dl">Скачать</button>
-      <button type="button" class="btn lilac" id="wall">Опубликовать на стену билетов в дневнике</button>
+      <button type="button" class="btn lilac" id="wall">Опубликовать на стене</button>
     </div>
   </div>
+  <div class="state ok" id="done" hidden role="status"></div>
   <div class="state" id="noTicket" hidden>Билета в этом браузере пока нет — рисовать можно, но сохранить билет получится после покупки. <a class="link" href="buy.html">Купить билет</a></div>
 
   <div class="dz-stage-wrap">
@@ -45,6 +46,6 @@ BODY = f'''
       <div class="row-btns"><button type="button" id="undo">Отменить</button><button type="button" id="clear">Очистить</button></div>
     </div>
   </div>
-  <div class="state ok" id="done" hidden role="status"></div>
+
 </div>
 '''

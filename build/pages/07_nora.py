@@ -66,8 +66,8 @@ BODY = f'''
   <form class="spread" data-i="1" id="ankForm" novalidate hidden aria-label="Анкета для друзей">
     <section class="page left grid" id="anketa">
       <h2 id="h-ank" class="ph amore ank-title">Анкета для друзей<span class="sheet-sketch sketch-feature" role="img" aria-label="Лиса рисует карандашом" style="--sheet-size:406.0837% 313.4694%;--sheet-position:36.0248% 95.7935%;--sheet-ratio:263/245;--sheet-mask:url(img/sketch-masks/drawing-fox.svg)"></span></h2>
-      <p class="ank-lead">Заполни, пожалуйста, мою анкету для друзей — хочу сохранить её себе на память (〃＾▽＾〃)</p>
-      {field("name", "Как тебя называть?", 24, ph="имя или ник")}
+      <p class="ank-lead">Выбери любые вопросы. Придумай ник и оставь личные данные за пределами дневника.</p>
+      {field("name", "Как тебя называть?", 24, ph="выдуманный ник")}
       {field("color", "Любимый цвет")}
       {radio("season", "Любимое время года", ["зима", "весна", "лето", "осень"])}
       {field("food", "Любимая вкусняшка")}
@@ -85,7 +85,7 @@ BODY = f'''
         <fieldset class="q stk-q"><legend class="qt">Наклейка</legend>
           <span class="stk-pick">{"".join(f'<label><input type="radio" name="sticker" value="{k}"{" checked" if k == "heart" else ""}><span aria-label="{n}"><svg viewBox="0 0 40 40" aria-hidden="true">{SYM[k]()}</svg></span></label>' for k, n in STICKERS)}</span>
         </fieldset>
-        <button class="btn pink" type="submit" id="ankSend">Вклеить ♡</button>
+        <button class="btn pink" type="submit" id="ankSend">Опубликовать анкету</button>
       </div>
       <p class="ank-err" id="ankErr" role="alert"></p>
       <span class="pgno">4</span>

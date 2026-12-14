@@ -32,9 +32,9 @@
   function card(a, isNew) {
     var rows = Q.filter(function (q) { return a[q[0]]; }).map(function (q) { return '<dt>' + q[1] + '</dt><dd>' + esc(a[q[0]]) + '</dd>'; }).join('');
     return '<article class="card-a' + (isNew ? ' new' : '') + '"><svg class="stk" viewBox="0 0 40 40" aria-hidden="true">' + (STK[a.sticker] || STK.heart) + '</svg>' +
-      '<h3>' + esc(a.name || 'кто-то ♡') + '</h3><dl>' + rows + '</dl><time>' + when(a.ts) + '</time></article>';
+      '<h3>' + esc(a.name || 'кто-то ♡') + (a.localOnly ? ' · В этом браузере' : '') + '</h3><dl>' + rows + '</dl><time>' + when(a.ts) + '</time></article>';
   }
-  var all = [], shown = 0, PAGE = 4, shared = true;
+  var all = [], shown = 0, PAGE = 4;
   var list = $('ankList');
   function renderList() {
     if (!all.length) { list.innerHTML = '<p class="empty">Пока ни одной анкеты — заполни первую ♡</p>'; $('ankMore').hidden = true; return; }
@@ -43,9 +43,26 @@
     $('ankMore').hidden = shown >= all.length;
   }
   $('ankMore').addEventListener('click', function () { shown += PAGE; renderList(); });
-  var LOCAL_NOTE = 'Общий дневник ещё не подключён к серверу — пока анкеты видишь только ты.';
-  K1.api('/api/guestbook').then(function (j) { all = j.items || []; renderList(); })
-    .catch(function () { shared = false; note('ankNote', LOCAL_NOTE); all = K1.store('k1-ank') || []; renderList(); });
+  function loadBoard(path, key, noteId, render) {
+    var local = (K1.store(key) || []).map(function (item) {
+      return Object.assign({}, item, {localOnly: true});
+    });
+    return K1.api(path).then(function (data) {
+      render(local.concat(data.items).sort(function (a, b) { return b.ts - a.ts; }));
+    }).catch(function (error) {
+      if (key === 'k1-ank' && error.code === 'storage_not_configured') {
+        $('ankSend').textContent = 'Сохранить в браузере';
+      }
+      note(noteId, error.code === 'storage_not_configured'
+        ? 'Записи сохраняются только в этом браузере.'
+        : 'Не удалось загрузить общие записи. Обнови страницу, чтобы повторить.');
+      render(local);
+    });
+  }
+  var initialList = loadBoard('/api/guestbook', 'k1-ank', 'ankNote', function (items) {
+    all = items;
+    renderList();
+  });
 
   var form = $('ankForm');
   try { var nm = K1.store('k1-gb-name') || (K1.lastTicket() || {}).name; if (nm) $('a-name').value = nm; } catch (e) {}
@@ -56,23 +73,24 @@
     ['name', 'color', 'season', 'food', 'animal', 'dream', 'song', 'sun', 'think', 'wish', 'sticker'].forEach(function (k) { var v = fd.get(k); if (v && String(v).trim()) a[k] = String(v).trim(); });
     var answered = a.name || Q.some(function (q) { return a[q[0]]; });
     if (!answered) { err.textContent = 'Анкета пока пустая — напиши хоть что-нибудь ♡'; $('a-name').focus(); return; }
-    var btn = $('ankSend'); btn.disabled = true; btn.textContent = 'Вклеиваю…';
+    var btn = $('ankSend'); var buttonLabel = btn.textContent; btn.disabled = true; btn.textContent = 'Вклеиваю…';
     if (a.name) K1.store('k1-gb-name', a.name);
-    var p = K1.api('/api/guestbook', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(a) });
-    p.then(function (j) { a = j.item || a; })
+    initialList.then(function () {
+      return K1.publish('/api/guestbook', 'k1-ank', a);
+    }).then(function (result) { a = result.item; })
       .catch(function (x) {
         if (x && x.status === 429) { err.textContent = 'Чуть помедленнее — следующую анкету можно через полминуты.'; throw x; }
         if (x && x.status === 400) { err.textContent = x.message || 'Проверь анкету'; throw x; }
         err.textContent='Не удалось сохранить анкету. Ответы остались в форме — попробуй ещё раз.'; throw x;
       })
       .then(function () {
-        note('ankNote',''); all.unshift(a); shown++;
+        note('ankNote', a.localOnly ? 'Анкета сохранена только в этом браузере.' : 'Анкета опубликована.'); all.unshift(a); shown++;
         renderList(); var first = list.querySelector('.card-a'); if (first) first.classList.add('new');
         form.reset(); if (a.name) $('a-name').value = a.name;
         K1.toast('Анкета вклеена в дневник ♡');
         $('friends').scrollIntoView({ behavior: K1.reduce ? 'auto' : 'smooth', block: 'start' });
       }, function () {})
-      .then(function () { btn.disabled = false; btn.textContent = 'Вклеить в дневник ♡'; });
+      .then(function () { btn.disabled = false; btn.textContent = buttonLabel; });
   });
 
   // ---------- стена билетов ----------
@@ -80,11 +98,11 @@
     var grid = $('wallGrid');
     grid.innerHTML = items.length ? items.map(function (w) {
       var src = /^data:image\/(jpeg|png|webp);base64,/.test(w.img) ? w.img : '';
-      return '<li><img src="' + src + '" width="360" height="480" alt="Билет от ' + esc(w.name) + '" loading="lazy"><span>' + esc(w.name) + '</span></li>';
+      return '<li><img src="' + src + '" width="360" height="168" alt="Билет от ' + esc(w.name) + '" loading="lazy"><span>' + esc(w.name) + (w.localOnly ? ' · В этом браузере' : '') + '</span></li>';
     }).join('') : '<li class="empty">Стена пока пустая. <a href="design.html">Нарисуй первый билет</a></li>';
   }
-  K1.api('/api/wall').then(function (j) { wall(j.items || []); })
-    .catch(function () { note('wallNote', 'Общая стена ещё не подключена — здесь видны только твои билеты.'); wall(K1.store('k1-wall') || []); });
+  loadBoard('/api/wall', 'k1-wall', 'wallNote', wall);
+
 
 })();
 
@@ -168,8 +186,15 @@
     book.classList.remove('is-closed', 'is-opening');
     cover.classList.add('flip');
   }
-  if (location.hash === '#anketa') show(1);
-  if (ss.get('k1-diary') === '1' || /^#(me|anketa)$/.test(location.hash)) openImmediately();
+  function openSection() {
+    if (!/^#(me|anketa)$/.test(location.hash)) return;
+    show(location.hash === '#anketa' ? 1 : 0);
+    openImmediately();
+    book.scrollIntoView({block: 'start'});
+  }
+  window.addEventListener('hashchange', openSection);
+  openSection();
+  if (ss.get('k1-diary') === '1') openImmediately();
 
   async function moveCover(opening) {
     if (busy || opening !== book.classList.contains('is-closed')) return;

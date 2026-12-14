@@ -12,6 +12,7 @@
   }
   if (t) {
     $('has').hidden = false;
+    document.querySelector('#has .steps').hidden = !q.has('new');
     $('hello').textContent = (q.get('new') ? 'Ура, ' : 'Снова привет, ') + t.name + '! Ты идёшь';
     $('tName').textContent = t.name;
     $('tQty').textContent = t.qty + (t.qty === 1 ? ' билет' : ' билета');

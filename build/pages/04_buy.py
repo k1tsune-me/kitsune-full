@@ -31,14 +31,14 @@ BODY = f'''
 
 
       <div class="field">
-        <label for="name">Как тебя зовут</label>
-        <input id="name" name="name" autocomplete="given-name" maxlength="40" required>
+        <label for="name">Придумай ник</label>
+        <input id="name" name="name" autocomplete="off" placeholder="Лисёнок" maxlength="40" required>
         <p class="err" id="nameErr"></p>
       </div>
       <div class="field">
         <label for="email">Почта для билета</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-        <p class="hint">Для теста подойдёт вымышленная почта.</p>
+        <input id="email" name="email" type="email" autocomplete="off" placeholder="fox@example.invalid" inputmode="email" required>
+        <p class="hint">Укажи вымышленную почту. Она нужна для поиска билета в этом браузере.</p>
         <p class="err" id="emailErr"></p>
       </div>
       <p class="proto">Учебный прототип. Деньги не списываются.</p>

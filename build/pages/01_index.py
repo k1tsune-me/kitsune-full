@@ -9,9 +9,9 @@ BODY = f'''
     <div class="copy">
       <h1>Что будет, если сделать песню <span class="mark">целиком самой?</span></h1>
       <p class="sub">Я k1tsune. Делаю электронный инди-поп про обычную жизнь — и каждый трек от бита до релиза собираю сама.</p>
+      <p class="show-date">Первый концерт · 29 мая 2027 · Москва</p>
       <div class="btns">
-        <a class="btn" href="music.html">Открыть музыку</a>
-        <a class="btn pink" href="concert.html">Первый концерт {ARROW}</a>
+        <a class="btn pink" href="buy.html" data-buy>Купить билет · 1 000 ₽ {ARROW}</a>
       </div>
     </div>
     <div class="sketch" aria-hidden="true" data-par="-0.04">
@@ -28,9 +28,9 @@ BODY = f'''
       {PX("spark", "--s:26px;left:10%;bottom:34%;--d:1.3s", anim="float")}
     </div>
     <nav class="plates" aria-label="Что нового">
-      <a class="plate reveal" href="music.html">
-        <span class="ic">{dd(NOTE("#F28CC0"))}</span>
-        <span><small>Из домашней студии</small><b>Заметки к трём трекам</b></span>
+      <a class="plate reveal" href="nora.html">
+        <span class="ic">{dd(HEART("#F28CC0"))}</span>
+        <span><small>Лисий дневник</small><b>Анкеты и стена билетов</b></span>
         <span class="go" aria-hidden="true">→</span>
       </a>
       <a class="plate reveal" style="--rd:.08s" href="concert.html">
@@ -117,7 +117,7 @@ BODY = f'''
     <p class="amore special reveal" style="font-size:clamp(34px,4vw,46px);margin:0 auto 18px">k1tsune ♡</p>
     <p class="reveal">Приходи на первый концерт, заглядывай в дневник или просто напиши мне.</p>
     <div class="btns reveal">
-      <a class="btn" href="concert.html">Купить билет</a>
+      <a class="btn" href="concert.html">О концерте</a>
       <a class="btn lilac" href="nora.html">В дневник</a>
       <a class="btn ghost" href="https://t.me/svshme" target="_blank" rel="noopener">{TG} Написать в Telegram</a>
     </div>

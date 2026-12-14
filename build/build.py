@@ -56,14 +56,14 @@ def KF(text, style, hide_m=True):
 
 FILTERS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></svg>'
 
-NAV = [("index.html", "Главная"), ("music.html", "Музыка"), ("concert.html", "Концерт"), ("nora.html", "Дневник"), ("ticket.html", "Мой билет")]
+NAV = [("index.html", "Главная"), ("concert.html", "Концерт"), ("nora.html", "Дневник")]
 
 def head(title, desc, page, extra_css=""):
     return f'''<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
@@ -74,7 +74,7 @@ def head(title, desc, page, extra_css=""):
 <meta property="og:url" content="{SITE_URL}/{page if page != "index.html" else ""}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFD2F1">
-<link rel="stylesheet" href="assets/style.css?v=8">{extra_css}
+<link rel="stylesheet" href="assets/style.css?v=9">{extra_css}
 <script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('k1-still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')}}catch(e){{}}</script>
 </head>'''
 
@@ -88,10 +88,10 @@ def top(page):
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="k1tsune — на главную">{wordmark(width=10)}</a>
     <nav aria-label="Разделы"><ul class="nav">{items}</ul></nav>
-    <a class="btn pink" href="buy.html">Купить билет</a>
+    <a class="btn ghost" href="ticket.html">Мой билет</a>
   </div>
 </header>
-<button type="button" class="still-btn" id="still" aria-pressed="false">⏸ пауза</button>
+
 <main id="main">'''
 
 def foot(scripts=("assets/site.js",)):
@@ -103,9 +103,10 @@ def foot(scripts=("assets/site.js",)):
       <img class="art fox" src="assets/img/fox-sleep.webp" width="245" height="250" alt="" aria-hidden="true">
       <div class="label">{dd(HEART(), "", None).replace('class="dd "', 'class="dd" style="width:18px;height:18px"')}<b>k1tsune</b><span>сделано дома<br>Москва · 2026</span><img class="label-bird" src="assets/img/songbird.svg" width="40" height="35" alt=""></div>
     </div>
-    <nav aria-label="Подвал"><details><summary>Данные в браузере</summary><p>Этот браузер хранит билет, черновик рисунка и настройки движения. Удалить их можно в настройках данных сайта. Анкеты и билеты, опубликованные в дневнике, видны другим посетителям.</p></details>
-      <a href="music.html">Музыка</a><a href="concert.html">Первый концерт</a><a href="ticket.html">Найти мой билет</a><a href="nora.html">Дневник</a><a href="https://t.me/svshme" target="_blank" rel="noopener">Telegram ↗</a>
-      <span class="foot-plats">{"".join(f'<a href="#" data-link="{k}">{n}</a>' for k, n, i in PLATS[1:])}</span>
+    <nav aria-label="Подвал"><details><summary>Данные в браузере</summary><p>Этот браузер хранит билет, черновик рисунка и настройки движения. Удалить их можно в настройках данных сайта. Публикации видны всем. Записи с пометкой «В этом браузере» доступны только здесь.</p></details>
+      <a href="concert.html">Первый концерт</a><a href="nora.html">Дневник</a><a href="https://t.me/svshme" target="_blank" rel="noopener">Telegram ↗</a>
+
+      <button type="button" class="still-btn" id="still" aria-pressed="false">⏸ пауза</button>
     </nav>
   </div>
 </footer>
@@ -113,33 +114,6 @@ def foot(scripts=("assets/site.js",)):
 </body>
 </html>
 '''
-
-PLATS = [("bandlink", "Все площадки", "★"), ("yandex", "Яндекс Музыка", "♪"), ("vk", "VK Музыка", "♪"), ("zvuk", "Звук", "♪"),
-         ("apple", "Apple Music", "♪"), ("spotify", "Spotify", "♪"), ("youtube", "YouTube Music", "▶")]
-
-def SNIP(title="трек №1 · сниппет", sub="15 секунд нового трека — пока он готовится к релизу", n=1):
-    return f'''<figure class="vsnip">
-  <div class="vframe" data-video="" data-n="{n}">
-    <div class="vposter">
-      <span class="vt"><i></i>0:15</span>
-      {PX("heart", "--s:30px;right:8%;top:14%;--d:.3s")}
-      {PX("note", "--s:28px;left:12%;top:38%;--d:1.1s", anim="float")}
-      {PX("flower", "--s:32px;right:14%;bottom:16%;--d:.7s", anim="float")}
-      <button type="button" class="vplay" aria-label="Смотреть сниппет"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#231F2B"/></svg></button>
-      <span class="vname">трек №1</span>
-    </div>
-  </div>
-  <figcaption><h3>{title}</h3><p>{sub}</p><p class="vnote small" aria-live="polite"></p></figcaption>
-</figure>'''
-
-def STREAMS(title="Слушать k1tsune"):
-    items = "".join(f'<li><a href="#" data-link="{k}"><span class="pi" aria-hidden="true">{i}</span>{n}</a></li>' for k, n, i in PLATS[1:])
-    return f'''<div class="streams">
-  <h3>{title}</h3>
-  <a class="btn pink" href="#" data-link="bandlink">Все площадки в одной ссылке {ARROW}</a>
-  <ul class="plats">{items}</ul>
-  <p class="small muted">Ссылки заработают с первым релизом.</p>
-</div>'''
 
 def page(fname, title, desc, body, scripts=("assets/site.js",), extra_css=""):
     html = head(title, desc, fname, extra_css) + "\n" + top(fname) + "\n" + body + "\n" + foot(scripts)
@@ -150,7 +124,7 @@ def page(fname, title, desc, body, scripts=("assets/site.js",), extra_css=""):
 SWIRL = '<svg class="doodle tr" viewBox="0 0 240 180" aria-hidden="true"><path d="M8 10 C 70 4, 160 6, 232 12 C 236 60, 230 120, 226 172"/><path d="M60 40 c 20 -18 52 -6 46 18 c -5 18 -32 20 -38 4 c -4 -12 12 -20 20 -10"/><path d="M190 70 c -22 -6 -40 14 -26 30 c 12 14 36 2 30 -14 M170 110 c -18 0 -26 22 -10 30 c 14 6 28 -10 18 -20 M150 76 c -14 -12 -32 -2 -28 14"/></svg>'
 FLOWER_OUT = lambda cls="bl": f'<svg class="doodle {cls}" viewBox="0 0 120 170" aria-hidden="true"><path d="M60 168 C 58 140, 62 110, 60 80"/><path d="M60 80 c -26 -6 -36 -34 -14 -44 c 8 -26 38 -22 36 4 c 24 4 20 34 -4 38 c -4 4 -12 4 -18 2 z"/><path d="M60 120 c -18 -10 -34 -6 -40 6 M60 104 c 16 -12 32 -10 38 0"/><path d="M28 18 l -6 -10 M60 8 V-2 M92 18 l 6 -10"/></svg>'
 
-ctx = dict(SNIP=SNIP, STREAMS=STREAMS, PX=PX, KF=KF, SYM=SYM, SWIRL=SWIRL, FLOWER_OUT=FLOWER_OUT, dd=dd, HEART=HEART, STAR=STAR, SPARK=SPARK, NOTE=NOTE, FLOWER=FLOWER, CAL=CAL, PIN=PIN, CLOCK=CLOCK, TG=TG, ARROW=ARROW, wordmark=wordmark)
+ctx = dict(PX=PX, KF=KF, SYM=SYM, SWIRL=SWIRL, FLOWER_OUT=FLOWER_OUT, dd=dd, HEART=HEART, STAR=STAR, SPARK=SPARK, NOTE=NOTE, FLOWER=FLOWER, CAL=CAL, PIN=PIN, CLOCK=CLOCK, TG=TG, ARROW=ARROW, wordmark=wordmark)
 
 if __name__ == "__main__":
     import importlib.util, glob

@@ -125,7 +125,7 @@
     for (var k = 0; k <= 230; k += 6) { var yy = 330 + Math.sin(k / 9) * 4; k ? ctx.lineTo(k, yy) : ctx.moveTo(k, yy); }
     ctx.stroke();
     ctx.fillStyle = '#6E6A78'; ctx.font = '600 26px Comfortaa, Arial, sans-serif';
-    if (ticket) { ctx.fillText(ticket.name.slice(0, 18), 0, 560); ctx.fillStyle = ink; ctx.font = '700 30px Comfortaa, Arial, sans-serif'; ctx.fillText(publicCopy ? '29 · 05 · 2027' : ticket.code, 0, 604); }
+    if (ticket) { ctx.fillText(publicCopy ? 'k1tsune' : ticket.name.slice(0, 18), 0, 560); ctx.fillStyle = ink; ctx.font = '700 30px Comfortaa, Arial, sans-serif'; ctx.fillText(publicCopy ? '29 · 05 · 2027' : ticket.code, 0, 604); }
     else { ctx.font = '600 24px Comfortaa, Arial, sans-serif'; ctx.fillText('имя и код —', 0, 560); ctx.fillText('после покупки', 0, 592); }
     ctx.restore();
   }
@@ -248,9 +248,13 @@
   });
   $('wall').addEventListener('click', function () {
     var btn = $('wall'); btn.disabled = true; done('Публикуем на общей стене…');
-    var img = render(560, 'image/jpeg', .72, true), name = ticket ? ticket.name : 'гость';
-    K1.api('/api/wall', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, img: img }) })
-      .then(function () { done('<b>Билет висит на стене!</b> <a class="link" href="nora.html#wall">Посмотреть в дневнике</a>'); })
+    var img = render(560, 'image/jpeg', .72, true), name = 'гость';
+    if (img.length > 160000) img = render(400, 'image/jpeg', .6, true);
+    K1.publish('/api/wall', 'k1-wall', {name: name, img: img})
+      .then(function (result) {
+        var message = result.localOnly ? 'Рисунок сохранён на стене только в этом браузере.' : 'Билет опубликован на стене!';
+        done(message + ' <a class="link" href="nora.html#wall">Посмотреть в дневнике</a>');
+      })
       .catch(function (err) {
         if (err.status === 429) { done('Чуть помедленнее — повесить новый билет можно через минуту.'); return; }
         done('Публикация не удалась. Твой рисунок остался здесь — попробуй ещё раз.');
